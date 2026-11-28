@@ -357,6 +357,29 @@ export default {
     },
 
     {
+      id: 'food-morning',
+      sectionId: FOOD,
+      type: 'note',
+      title: '🌅 Every morning',
+      tags: [],
+      body: ['2 soaked anjeer (figs)', '5 soaked badam (almonds)', '5 khajur (dates)'].join('\n'),
+    },
+
+    {
+      id: 'food-seeds',
+      sectionId: FOOD,
+      type: 'note',
+      title: '🌱 How to eat seeds',
+      tags: [],
+      body: [
+        'Chia seeds: soak in water for at least 2–4 hours',
+        'Pumpkin seeds: roast lightly',
+        'Flax seeds: grind well before eating',
+        'Sunflower seeds: can be eaten raw',
+      ].join('\n'),
+    },
+
+    {
       id: 'food-weekly',
       sectionId: FOOD,
       type: 'timetable',
