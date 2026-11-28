@@ -135,6 +135,20 @@ export default {
     },
 
     {
+      id: 'selfcare-moisturiser',
+      sectionId: SELFCARE,
+      type: 'note',
+      title: '🧴 Moisturiser',
+      alert: 'Stop applying the emollient',
+      tags: [],
+      body: [
+        'Buy a different moisturiser now',
+        'Reason: I have been using the emollient for 2 years, so it is time to change',
+        'The emollient is a medicine and should only be used on prescription',
+      ].join('\n'),
+    },
+
+    {
       id: 'selfcare-vitamin-c',
       sectionId: SELFCARE,
       type: 'note',
