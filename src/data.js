@@ -16,7 +16,18 @@ const weekdays = (text) => ({ Mon: text, Tue: text, Wed: text, Thu: text, Fri: t
 export default {
   sections: [
     { id: ROUTINE, name: 'Routine', emoji: '🗓️', color: 'violet' },
-    { id: FOOD, name: 'Food', emoji: '🥗', color: 'emerald' },
+    {
+      id: FOOD,
+      name: 'Food',
+      emoji: '🥗',
+      color: 'emerald',
+      // Sub-sections on the Food page. Entries pick one with group: 'breakfast' etc.
+      groups: [
+        { id: 'breakfast', name: 'Breakfast', emoji: '🍳' },
+        { id: 'lunch', name: 'Lunch', emoji: '🍱' },
+        { id: 'dinner', name: 'Dinner', emoji: '🍲' },
+      ],
+    },
     { id: TODO, name: 'To-Do', emoji: '📝', color: 'amber' },
     { id: SELFCARE, name: 'Self-care', emoji: '💅', color: 'violet' },
     { id: TRACKING, name: 'Tracking', emoji: '📅', color: 'sky' },
@@ -462,6 +473,7 @@ export default {
     {
       id: 'food-oats-recipe',
       sectionId: FOOD,
+      group: 'breakfast',
       type: 'note',
       title: '🥣 Oats breakfast recipe',
       steps: true,
@@ -481,6 +493,7 @@ export default {
     {
       id: 'food-upma-recipe',
       sectionId: FOOD,
+      group: 'breakfast',
       type: 'note',
       title: '🍲 Vegetable upma recipe',
       steps: true,
@@ -500,6 +513,7 @@ export default {
     {
       id: 'food-poha',
       sectionId: FOOD,
+      group: 'breakfast',
       type: 'note',
       title: '🥕 Vegetable poha',
       tags: [],
@@ -525,6 +539,7 @@ export default {
     {
       id: 'food-omelette',
       sectionId: FOOD,
+      group: 'breakfast',
       type: 'note',
       title: '🍳 2-egg vegetable omelette',
       tags: [],
@@ -539,6 +554,7 @@ export default {
     {
       id: 'food-boiled-eggs',
       sectionId: FOOD,
+      group: 'breakfast',
       type: 'note',
       title: '🥚 Boiled eggs',
       tags: [],
