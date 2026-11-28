@@ -263,8 +263,28 @@ export default {
       type: 'checklist',
       title: '❄️ AC cleaning',
       tags: [],
-      body: 'Keeps the indoor air healthier',
-      items: [{ id: 'ac-clean-hyd', text: 'Get the AC in my Hyderabad flat room cleaned', done: false }],
+      body: '',
+      items: [{ id: 'ac-clean-hyd', text: 'Get the AC in my Hyderabad flat room cleaned, to keep the indoor air healthier', done: false }],
+    },
+
+    {
+      id: 'todo-shopping',
+      sectionId: TODO,
+      type: 'checklist',
+      title: '🛍️ To buy',
+      tags: [],
+      body: '',
+      items: [
+        { id: 'buy-helmet', text: 'Helmet', done: false },
+        { id: 'buy-chaptix', text: 'Chaptix lip balm', done: false },
+        { id: 'buy-lipstick', text: 'Lipstick', done: false },
+        { id: 'buy-riding-gear', text: 'Riding gear', done: false },
+        { id: 'buy-nike', text: 'Nike shoes', done: false },
+        { id: 'buy-running-bra', text: 'Running bra', done: false },
+        { id: 'buy-tongue-cleaner', text: 'Tongue cleaner', done: false },
+        { id: 'buy-soap', text: 'Soap', done: false },
+        { id: 'buy-soap-stand', text: 'Soap stand', done: false },
+      ],
     },
 
     {
