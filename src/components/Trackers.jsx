@@ -88,25 +88,16 @@ export function DateLog({ dates }) {
   const byYear = {}
   for (const r of [...rows].reverse()) (byYear[r.from.getFullYear()] ||= []).push(r)
 
-  const upcoming = rows.filter((r) => r.reminder && daysBetween(today, parse(r.reminder.date)) >= 0)
-
   return (
     <div className="space-y-4">
-      {upcoming.map((r) => (
-        <Reminder key={r.reminder.date} {...r.reminder} today={today} big />
-      ))}
       {latest && (
-        <div className="grid grid-cols-2 gap-2 text-sm">
+        <div className="text-sm">
           <div className="rounded-lg bg-stone-900 px-3 py-2.5 text-white">
             <div className="text-[11px] font-medium uppercase tracking-wide text-stone-400">Latest</div>
             <div className="font-semibold">
               {fmtDate(latest.from, false)}
               {latest.to && ` – ${fmtDate(latest.to, false)}`}
             </div>
-          </div>
-          <div className="rounded-lg bg-stone-100 px-3 py-2.5">
-            <div className="text-[11px] font-medium uppercase tracking-wide text-stone-500">Days since</div>
-            <div className="font-semibold text-stone-900">{daysBetween(latest.to || latest.from, today)} days</div>
           </div>
         </div>
       )}
@@ -142,7 +133,7 @@ export function DateLog({ dates }) {
   )
 }
 
-function Reminder({ date, text, today, big = false }) {
+function Reminder({ date, text, today }) {
   const d = parse(date)
   const left = daysBetween(today, d)
   const when = left === 0 ? 'today' : left === 1 ? 'tomorrow' : left > 0 ? `in ${left} days` : `${-left} days ago`
@@ -150,7 +141,7 @@ function Reminder({ date, text, today, big = false }) {
     <div
       className={`flex items-center gap-2 rounded-lg border ${
         left >= 0 ? 'border-amber-300 bg-amber-50 text-amber-900' : 'border-stone-200 bg-stone-50 text-stone-500'
-      } ${big ? 'px-3 py-2.5 text-sm' : 'mt-2 px-2.5 py-1.5 text-xs'}`}
+      } mt-2 px-2.5 py-1.5 text-xs`}
     >
       <span>⏰</span>
       <span className="flex-1">
