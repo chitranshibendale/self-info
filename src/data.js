@@ -201,7 +201,7 @@ export default {
         { id: 'todo-screenguard', text: 'Apply iPhone screen guard', done: false },
         { id: 'todo-work-contribution', text: 'Fill work contribution (Amazon)', done: false },
         { id: 'todo-cashback', text: 'Check cashback from Amazon and Nykaa', done: false },
-        { id: 'todo-laptop', text: 'Return the office laptop (Amazon)', done: false },
+        { id: 'todo-laptop', text: 'Return the extra office laptop (Amazon)', done: false },
       ],
     },
 
@@ -236,6 +236,16 @@ export default {
         { id: 'hdfc-limit', text: 'Increase the credit card limit', done: false },
         { id: 'hdfc-upgrade', text: 'Upgrade the credit card', done: false },
       ],
+    },
+
+    {
+      id: 'todo-aastha-garden',
+      sectionId: TODO,
+      type: 'checklist',
+      title: '🏗️ Aastha Garden (A20) project',
+      tags: [],
+      body: '',
+      items: [{ id: 'aastha-garden-complete', text: 'Complete the Aastha Garden (A20) project', done: false }],
     },
 
     {
