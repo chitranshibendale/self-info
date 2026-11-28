@@ -369,19 +369,24 @@ export default {
       rowHeader: 'Meal',
       emptyText: 'Not planned yet',
       tags: [],
-      body: 'Planned week by week: this week’s plan now, and next week’s plan every Sunday',
+      body: [
+        'Planned week by week: this week’s plan now, and next week’s plan every Sunday',
+        'Every breakfast: 1 amla + 1 fruit',
+        'Every lunch: curd',
+        'Every dinner: salad with carrot, cucumber and beetroot',
+      ].join('\n'),
       // Fill in what to eat: days: { Mon: '…', Tue: '…', … }
       slots: [
         {
           id: 'meal-breakfast',
           label: '🍳 Breakfast',
           days: {
-            Mon: 'Oats',
-            Tue: 'Vegetable upma',
-            Wed: 'Boiled eggs',
-            Thu: 'Vegetable poha',
-            Fri: 'Vegetable omelette',
-            Sat: 'Oats',
+            Mon: 'Oats + 1 amla + 1 fruit',
+            Tue: 'Vegetable upma + 1 amla + 1 fruit',
+            Wed: 'Boiled eggs + 1 amla + 1 fruit',
+            Thu: 'Vegetable poha + 1 amla + 1 fruit',
+            Fri: 'Vegetable omelette + 1 amla + 1 fruit',
+            Sat: 'Oats + 1 amla + 1 fruit',
           },
         },
         {
@@ -396,7 +401,18 @@ export default {
             Sat: '2 chapati + broccoli + curd',
           },
         },
-        { id: 'meal-dinner', label: '🍲 Dinner', days: {} },
+        {
+          id: 'meal-dinner',
+          label: '🍲 Dinner',
+          days: {
+            Mon: 'Moong dal khichdi + salad',
+            Tue: 'Green vegetable or matar sabji + salad',
+            Wed: 'Carrot-tomato soup with paneer + salad',
+            Thu: 'Vegetable dalia + salad',
+            Fri: 'Rajma + salad',
+            Sat: 'Chicken or soybean + salad',
+          },
+        },
       ],
     },
 
