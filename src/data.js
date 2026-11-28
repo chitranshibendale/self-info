@@ -34,6 +34,7 @@ export default {
         { day: 'Mon', text: 'Hair wash + Hair mask' },
         { day: 'Fri', text: 'Hair wash + Face mask (at night)' },
         { day: 'Sun', text: 'Body scrub (mCaffeine)' },
+        { day: 'Sun', text: 'Apply glycolic acid on armpits' },
       ],
       slots: [
         {
@@ -109,6 +110,15 @@ export default {
         { name: 'Full body wax', every: { months: 1 }, history: ['2026-11-21'] },
         { name: 'Threading', every: { months: 1 }, history: ['2026-11-21'] },
       ],
+    },
+
+    {
+      id: 'selfcare-glycolic',
+      sectionId: SELFCARE,
+      type: 'note',
+      title: '🧴 Glycolic acid',
+      tags: [],
+      body: 'Use it on the armpits only at night\nAvoid daytime use: the heat makes the skin’s pH worse',
     },
 
     {
