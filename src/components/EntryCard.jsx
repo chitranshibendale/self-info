@@ -188,42 +188,17 @@ function PlanSummary({ entry }) {
 }
 
 function Checklist({ items }) {
-  const done = items.filter((i) => i.done).length
-  const pct = items.length ? (done / items.length) * 100 : 0
-  // Open tasks first (in priority order), finished ones at the bottom.
-  const ordered = [...items.map((it, n) => ({ ...it, n: n + 1 }))].sort((a, b) => Number(a.done) - Number(b.done))
-
+  // Plain bullets in priority order; finished items are struck through at the bottom.
+  const ordered = [...items].sort((a, b) => Number(!!a.done) - Number(!!b.done))
   return (
-    <div>
-      <div className="mb-2 flex items-center justify-between text-xs text-stone-500">
-        <span>{items.length - done} left</span>
-        <span>
-          {done}/{items.length} done
-        </span>
-      </div>
-      <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-stone-200">
-        <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${pct}%` }} />
-      </div>
-      <ul className="space-y-1">
-        {ordered.map((it) => (
-          <li key={it.id}>
-            <div className="flex items-start gap-3 rounded-lg px-2 py-2">
-              <span
-                className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border text-xs font-bold ${
-                  it.done ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-stone-300 bg-white'
-                }`}
-              >
-                {it.done ? '✓' : ''}
-              </span>
-              <span className={`flex-1 text-sm ${it.done ? 'text-stone-400 line-through' : 'text-stone-800'}`}>
-                {!it.done && <span className="mr-1.5 font-semibold text-rose-500">{it.n}.</span>}
-                {it.text}
-              </span>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <ul className="space-y-1 text-sm text-stone-700">
+      {ordered.map((it) => (
+        <li key={it.id} className="flex gap-2">
+          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-stone-400" />
+          <span className={it.done ? 'text-stone-400 line-through' : ''}>{it.text}</span>
+        </li>
+      ))}
+    </ul>
   )
 }
 
