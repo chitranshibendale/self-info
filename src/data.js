@@ -461,27 +461,26 @@ export default {
     },
 
     {
-      id: 'food-egg-breakfasts',
+      id: 'food-omelette',
       sectionId: FOOD,
       type: 'note',
-      title: '🍳 Egg breakfasts',
+      title: '🍳 2-egg vegetable omelette',
       tags: [],
-      body: '',
-      groups: [
-        {
-          heading: '2-egg vegetable omelette',
-          points: [
-            '2 whole eggs',
-            'Onion, tomato, capsicum and spinach',
-            '½ teaspoon of oil',
-            'A pinch of salt and black pepper',
-          ],
-        },
-        {
-          heading: 'Boiled eggs',
-          points: ['2 boiled eggs'],
-        },
-      ],
+      body: [
+        '2 whole eggs',
+        'Onion, tomato, capsicum and spinach',
+        '½ teaspoon of oil',
+        'A pinch of salt and black pepper',
+      ].join('\n'),
+    },
+
+    {
+      id: 'food-boiled-eggs',
+      sectionId: FOOD,
+      type: 'note',
+      title: '🥚 Boiled eggs',
+      tags: [],
+      body: '2 boiled eggs',
     },
 
     {
