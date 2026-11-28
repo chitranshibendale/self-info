@@ -1,8 +1,25 @@
 # Self Info
 
-A personal info notebook: sections, notes, money tracking, plans and a weekly timetable.
-React + Tailwind, no backend. Everything you type is saved in your browser (localStorage).
+A personal, **read-only** info page: sections, notes, money, plans, to-dos and a weekly timetable.
+React + Tailwind, no backend, no database, nothing saved in the browser.
 
+- Live site: https://chitranshibendale.github.io/self-info/ (redeploys on every push to `main`)
 - Run locally: `npm install` then `npm run dev`
-- Live site: deployed to GitHub Pages on every push to `main`
-- Items added in code live in `src/additions.js` and are added to the site once.
+
+## Adding or changing content
+
+Everything shown on the site comes from [`src/data.js`](src/data.js). The site has no buttons to add or
+edit anything — change `data.js`, commit, and push.
+
+Each entry has `id`, `sectionId`, `type`, `title`, and optionally `pinned`, `tags`, `body`
+(one point per line). Extra fields by type:
+
+| type        | extra fields                                                                 |
+|-------------|------------------------------------------------------------------------------|
+| `note`      | —                                                                            |
+| `money`     | `person`, `direction` (`owedToMe` / `iOwe`), `total`, `payments: [{ amount, date, note }]` |
+| `plan`      | `when`, `status` (`planned` / `active` / `done`), `amount`                    |
+| `checklist` | `items: [{ id, text, done }]` — order = priority                              |
+| `timetable` | `slots: [{ id, start: 'HH:MM', end: 'HH:MM', days: { Mon: '…', … } }]`; use `label` instead of `start`/`end` for a row without times |
+
+Sections: `{ id, name, emoji, color }` with `color` one of `rose`, `amber`, `emerald`, `sky`, `violet`, `stone`.
