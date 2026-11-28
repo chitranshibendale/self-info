@@ -5,7 +5,6 @@
 // Entry types: note, money, plan, checklist, timetable (see README.md for fields).
 
 const ROUTINE = 'sec-routine'
-const PRIORITIES = 'sec-priorities'
 const SELFCARE = 'sec-selfcare'
 const TRACKING = 'sec-tracking'
 const MONEY = 'sec-money'
@@ -18,7 +17,6 @@ export default {
   sections: [
     { id: ROUTINE, name: 'Routine', emoji: '🗓️', color: 'violet' },
     { id: FOOD, name: 'Food', emoji: '🥗', color: 'emerald' },
-    { id: PRIORITIES, name: 'Priorities', emoji: '🔥', color: 'rose' },
     { id: TODO, name: 'To-Do', emoji: '📝', color: 'amber' },
     { id: SELFCARE, name: 'Self-care', emoji: '💅', color: 'violet' },
     { id: TRACKING, name: 'Tracking', emoji: '📅', color: 'sky' },
@@ -83,22 +81,6 @@ export default {
           end: '06:00',
           days: { ...weekdays('Sleep'), Sat: 'Sleep', Sun: 'Sleep' },
         },
-      ],
-    },
-
-    {
-      id: 'add-priority-todos',
-      sectionId: PRIORITIES,
-      type: 'checklist',
-      title: 'Priority To-Dos',
-      tags: ['priority', 'todo'],
-      body: '',
-      items: [
-        { id: 'todo-airtel', text: 'Convert Airtel SIM from postpaid to prepaid', done: false },
-        { id: 'todo-screenguard', text: 'Buy iPhone screen guard', done: false },
-        { id: 'todo-work-contribution', text: 'Fill work contribution', done: false },
-        { id: 'todo-cashback', text: 'Check cashback from Amazon and Nykaa', done: false },
-        { id: 'todo-laptop', text: 'Return the office laptop', done: false },
       ],
     },
 
@@ -205,6 +187,22 @@ export default {
           heading: 'Options to compare',
           points: ['Care Health', 'HDFC ERGO', 'Star Health'],
         },
+      ],
+    },
+
+    {
+      id: 'add-priority-todos',
+      sectionId: TODO,
+      type: 'checklist',
+      title: '🔥 Priority to-dos',
+      tags: [],
+      body: '',
+      items: [
+        { id: 'todo-airtel', text: 'Convert Airtel SIM from postpaid to prepaid', done: false },
+        { id: 'todo-screenguard', text: 'Apply iPhone screen guard', done: false },
+        { id: 'todo-work-contribution', text: 'Fill work contribution (Amazon)', done: false },
+        { id: 'todo-cashback', text: 'Check cashback from Amazon and Nykaa', done: false },
+        { id: 'todo-laptop', text: 'Return the office laptop (Amazon)', done: false },
       ],
     },
 
