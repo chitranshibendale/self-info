@@ -269,8 +269,8 @@ export default {
       body: '',
       items: [
         { id: 'mb-coorg', text: 'Coorg trip', done: false },
-        { id: 'mb-ooty', text: 'Ooty trip with parents', done: false },
-        { id: 'mb-vietnam', text: 'Vietnam trip with parents', done: false },
+        { id: 'mb-ooty', text: 'Ooty trip', done: false },
+        { id: 'mb-vietnam', text: 'Vietnam trip', done: false },
       ],
     },
 
