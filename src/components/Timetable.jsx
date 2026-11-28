@@ -180,7 +180,7 @@ function DayView({ slots, today, nowSlotId }) {
             key={d}
             type="button"
             onClick={() => setDay(d)}
-            className={`rounded-lg py-2 text-xs font-semibold transition ${
+            className={`rounded-lg py-2 text-xs font-semibold ${
               d === day ? 'bg-stone-900 text-white' : d === today ? 'bg-stone-200 text-stone-900' : 'bg-stone-100 text-stone-600'
             }`}
           >
