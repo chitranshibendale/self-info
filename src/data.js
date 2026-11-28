@@ -282,6 +282,20 @@ export default {
         { id: 'buy-tongue-cleaner', text: 'Tongue cleaner', done: false },
         { id: 'buy-soap', text: 'Soap', done: false },
         { id: 'buy-soap-stand', text: 'Soap stand', done: false },
+        { id: 'buy-home-cameras', text: 'Home cameras: one for the kitchen, one for the bedroom', done: false },
+      ],
+    },
+
+    {
+      id: 'todo-groceries',
+      sectionId: TODO,
+      type: 'checklist',
+      title: '🛒 Groceries',
+      tags: [],
+      body: '',
+      items: [
+        { id: 'grocery-cinnamon', text: 'Cinnamon powder', done: false },
+        { id: 'grocery-bananas', text: 'Bananas', done: false },
       ],
     },
 
