@@ -17,11 +17,11 @@ Each entry has `id`, `sectionId`, `type`, `title`, and optionally `pinned`, `tag
 | type        | extra fields                                                                 |
 |-------------|------------------------------------------------------------------------------|
 | `note`      | `steps: true` shows body lines as numbered steps                             |
-| `money`     | `person`, `direction` (`owedToMe` / `iOwe`), `total`, `payments: [{ amount, date, note }]` |
+| `money`     | `person`, `direction` (`owedToMe` / `iOwe`), `total` or `breakdown: [{ label, amount }]`, `payments: [{ date, amount }]` |
 | `plan`      | `when`, `status` (`planned` / `active` / `done`), `amount`                    |
 | `checklist` | `items: [{ id, text, done }]` — order = priority                              |
 | `timetable` | `slots: [{ id, start: 'HH:MM', end: 'HH:MM', days: { Mon: '…', … } }]`; use `label` instead of `start`/`end` for a row without times; `selfCare: [{ day, text }]` shows below the grid |
 | `care`      | `items: [{ name, every: { months \| weeks \| days }, history: ['YYYY-MM-DD', …] }]` |
-| `dates`     | `dates: [{ from: 'YYYY-MM-DD', to?: 'YYYY-MM-DD' }]`                         |
+| `dates`     | `dates: [{ from: 'YYYY-MM-DD', to?: 'YYYY-MM-DD', reminder?: { date, text } }]` |
 
 Sections: `{ id, name, emoji, color }` with `color` one of `rose`, `amber`, `emerald`, `sky`, `violet`, `stone`.
