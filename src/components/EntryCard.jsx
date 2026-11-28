@@ -3,12 +3,19 @@ import { CareTracker, DateLog } from './Trackers'
 import { DAYS, todayKey, PLAN_STATUS, formatINR, moneyRemaining, moneyTotal } from '../utils'
 import { fmtDate } from './Trackers'
 
+// Wider cards for content that needs room.
+const WIDTH = {
+  timetable: 'sm:col-span-2 xl:col-span-3',
+  money: 'sm:col-span-2',
+  care: 'sm:col-span-2',
+}
+
 export default function EntryCard({ entry }) {
   const lines = (entry.body || '').split('\n').map((l) => l.trim()).filter(Boolean)
 
   return (
     <article
-      className={`relative min-w-0 ${entry.type === 'timetable' ? 'sm:col-span-2 xl:col-span-3' : ''} flex flex-col gap-3 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm`}
+      className={`relative min-w-0 ${WIDTH[entry.type] || ''} flex flex-col gap-3 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm`}
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
