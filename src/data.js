@@ -384,7 +384,6 @@ export default {
           },
         },
         { id: 'meal-lunch', label: '🍱 Lunch', days: {} },
-        { id: 'meal-snacks', label: '🍎 Snacks', days: {} },
         { id: 'meal-dinner', label: '🍲 Dinner', days: {} },
       ],
     },
