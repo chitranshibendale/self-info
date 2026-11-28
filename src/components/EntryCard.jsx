@@ -1,6 +1,7 @@
 import Timetable from './Timetable'
 import { CareTracker, DateLog } from './Trackers'
-import { DAYS, todayKey, PLAN_STATUS, formatINR, moneyRemaining } from '../utils'
+import { DAYS, todayKey, PLAN_STATUS, formatINR, moneyRemaining, moneyTotal } from '../utils'
+import { fmtDate } from './Trackers'
 
 export default function EntryCard({ entry }) {
   const lines = (entry.body || '').split('\n').map((l) => l.trim()).filter(Boolean)
@@ -61,7 +62,7 @@ export default function EntryCard({ entry }) {
 }
 
 function MoneySummary({ entry }) {
-  const total = Number(entry.total) || 0
+  const total = moneyTotal(entry)
   const remaining = moneyRemaining(entry)
   const paid = total - remaining
   const pct = total > 0 ? Math.min(100, Math.max(0, (paid / total) * 100)) : 0
@@ -82,6 +83,62 @@ function MoneySummary({ entry }) {
       <div className="mt-1 flex justify-between text-xs text-stone-500">
         <span>Paid {formatINR(paid)}</span>
         <span>Total {formatINR(total)}</span>
+      </div>
+      {entry.breakdown?.length > 0 && <Breakdown lines={entry.breakdown} total={total} />}
+      {entry.payments?.length > 0 && <Payments payments={entry.payments} total={total} />}
+    </div>
+  )
+}
+
+const toDate = (iso) => {
+  const [y, m, d] = iso.split('-').map(Number)
+  return new Date(y, m - 1, d)
+}
+
+function Breakdown({ lines, total }) {
+  return (
+    <div className="mt-4">
+      <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-stone-500">How the total adds up</div>
+      <div className="rounded-lg border border-stone-200 bg-white text-sm">
+        {lines.map((l) => (
+          <div key={l.label} className="flex justify-between gap-3 border-b border-stone-100 px-3 py-2">
+            <span className="text-stone-700">{l.label}</span>
+            <span className="font-medium tabular-nums text-stone-900">{formatINR(l.amount)}</span>
+          </div>
+        ))}
+        <div className="flex justify-between gap-3 px-3 py-2 font-semibold">
+          <span>Total</span>
+          <span className="tabular-nums">{formatINR(total)}</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function Payments({ payments, total }) {
+  let left = total
+  const rows = [...payments]
+    .sort((a, b) => a.date.localeCompare(b.date))
+    .map((p) => {
+      left -= Number(p.amount) || 0
+      return { ...p, left }
+    })
+  return (
+    <div className="mt-4">
+      <div className="mb-1.5 text-[11px] font-semibold uppercase tracking-wide text-stone-500">Payments received</div>
+      <div className="overflow-hidden rounded-lg border border-stone-200 bg-white text-sm">
+        <div className="grid grid-cols-3 gap-2 border-b border-stone-100 bg-stone-50 px-3 py-1.5 text-[11px] font-medium uppercase tracking-wide text-stone-500">
+          <span>Date</span>
+          <span className="text-right">Paid</span>
+          <span className="text-right">Left after</span>
+        </div>
+        {rows.map((p, i) => (
+          <div key={p.date + i} className="grid grid-cols-3 gap-2 border-b border-stone-100 px-3 py-2 last:border-b-0">
+            <span className="text-stone-700">{fmtDate(toDate(p.date))}</span>
+            <span className="text-right font-medium tabular-nums text-emerald-700">{formatINR(p.amount)}</span>
+            <span className="text-right tabular-nums text-stone-600">{formatINR(p.left)}</span>
+          </div>
+        ))}
       </div>
     </div>
   )

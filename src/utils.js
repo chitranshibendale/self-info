@@ -33,5 +33,8 @@ export const formatINR = (n) =>
     Number(n) || 0,
   )
 
-export const moneyRemaining = (e) =>
-  (Number(e.total) || 0) - (e.payments || []).reduce((s, p) => s + (Number(p.amount) || 0), 0)
+// Total = sum of the breakdown lines if given, otherwise `total`.
+export const moneyTotal = (e) =>
+  e.breakdown?.length ? e.breakdown.reduce((s, b) => s + (Number(b.amount) || 0), 0) : Number(e.total) || 0
+
+export const moneyRemaining = (e) => moneyTotal(e) - (e.payments || []).reduce((s, p) => s + (Number(p.amount) || 0), 0)

@@ -81,15 +81,20 @@ export function CareTracker({ items }) {
 export function DateLog({ dates }) {
   const today = startOfToday()
   const rows = [...dates]
-    .map((d) => ({ from: parse(d.from), to: d.to ? parse(d.to) : null }))
+    .map((d) => ({ from: parse(d.from), to: d.to ? parse(d.to) : null, reminder: d.reminder }))
     .sort((a, b) => a.from - b.from)
     .map((r, i, arr) => ({ ...r, gap: i > 0 ? daysBetween(arr[i - 1].from, r.from) : null }))
   const latest = rows[rows.length - 1]
   const byYear = {}
   for (const r of [...rows].reverse()) (byYear[r.from.getFullYear()] ||= []).push(r)
 
+  const upcoming = rows.filter((r) => r.reminder && daysBetween(today, parse(r.reminder.date)) >= 0)
+
   return (
     <div className="space-y-4">
+      {upcoming.map((r) => (
+        <Reminder key={r.reminder.date} {...r.reminder} today={today} big />
+      ))}
       {latest && (
         <div className="grid grid-cols-2 gap-2 text-sm">
           <div className="rounded-lg bg-stone-900 px-3 py-2.5 text-white">
@@ -113,7 +118,8 @@ export function DateLog({ dates }) {
             <div className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-stone-400">{year}</div>
             <ol className="divide-y divide-stone-100 rounded-xl border border-stone-200">
               {byYear[year].map((r) => (
-                <li key={r.from.toISOString()} className="flex items-center justify-between gap-3 px-3 py-2.5 text-sm">
+                <li key={r.from.toISOString()} className="px-3 py-2.5 text-sm">
+                  <div className="flex items-center justify-between gap-3">
                   <span className="font-medium text-stone-800">
                     {fmtDate(r.from, false)}
                     {r.to && (
@@ -125,11 +131,32 @@ export function DateLog({ dates }) {
                     )}
                   </span>
                   {r.gap !== null && <span className="shrink-0 text-xs text-stone-500">+{r.gap} days</span>}
+                  </div>
+                  {r.reminder && <Reminder {...r.reminder} today={today} />}
                 </li>
               ))}
             </ol>
           </div>
         ))}
+    </div>
+  )
+}
+
+function Reminder({ date, text, today, big = false }) {
+  const d = parse(date)
+  const left = daysBetween(today, d)
+  const when = left === 0 ? 'today' : left === 1 ? 'tomorrow' : left > 0 ? `in ${left} days` : `${-left} days ago`
+  return (
+    <div
+      className={`flex items-center gap-2 rounded-lg border ${
+        left >= 0 ? 'border-amber-300 bg-amber-50 text-amber-900' : 'border-stone-200 bg-stone-50 text-stone-500'
+      } ${big ? 'px-3 py-2.5 text-sm' : 'mt-2 px-2.5 py-1.5 text-xs'}`}
+    >
+      <span>⏰</span>
+      <span className="flex-1">
+        <strong>{text}</strong> · {fmtDate(d)}
+      </span>
+      <span className="shrink-0 font-semibold">{when}</span>
     </div>
   )
 }
