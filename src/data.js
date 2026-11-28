@@ -8,6 +8,7 @@ const ROUTINE = 'sec-routine'
 const PRIORITIES = 'sec-priorities'
 const SELFCARE = 'sec-selfcare'
 const TRACKING = 'sec-tracking'
+const MONEY = 'sec-money'
 
 const weekdays = (text) => ({ Mon: text, Tue: text, Wed: text, Thu: text, Fri: text })
 
@@ -17,6 +18,7 @@ export default {
     { id: PRIORITIES, name: 'Priorities', emoji: '🔥', color: 'rose' },
     { id: SELFCARE, name: 'Self-care', emoji: '💅', color: 'violet' },
     { id: TRACKING, name: 'Tracking', emoji: '📅', color: 'sky' },
+    { id: MONEY, name: 'Money', emoji: '💰', color: 'emerald' },
   ],
 
   entries: [
@@ -133,7 +135,31 @@ export default {
         { from: '2026-05-22' },
         { from: '2026-07-05' },
         { from: '2026-09-01' },
-        { from: '2026-10-26', to: '2026-11-20' },
+        { from: '2026-10-26', to: '2026-11-20', reminder: { date: '2026-12-15', text: 'Doctor check' } },
+      ],
+    },
+
+    {
+      id: 'money-astha-iphone',
+      sectionId: MONEY,
+      type: 'money',
+      title: 'Astha – iPhone loan',
+      person: 'Astha',
+      direction: 'owedToMe',
+      tags: [],
+      body: 'Taken in 2025 to buy an iPhone on my credit card EMI (16% interest)\nI closed the EMI early, so the closure fee is added',
+      breakdown: [
+        { label: 'Loan amount', amount: 52401 },
+        { label: 'Early closure fee (1,572 + 292)', amount: 1864 },
+      ],
+      payments: [
+        { date: '2025-11-09', amount: 4522 },
+        { date: '2025-11-28', amount: 4500 },
+        { date: '2026-01-01', amount: 3000 },
+        { date: '2026-01-02', amount: 1500 },
+        { date: '2026-01-30', amount: 4500 },
+        { date: '2026-09-25', amount: 10000 },
+        { date: '2026-10-02', amount: 2000 },
       ],
     },
   ],
