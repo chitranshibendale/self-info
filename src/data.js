@@ -361,6 +361,35 @@ export default {
     },
 
     {
+      id: 'food-weekly',
+      sectionId: FOOD,
+      type: 'timetable',
+      title: '🍽️ Weekly Meal Plan',
+      rowHeader: 'Meal',
+      emptyText: 'Not planned yet',
+      tags: [],
+      body: 'Planned week by week: this week’s plan now, and next week’s plan every Sunday',
+      // Fill in what to eat: days: { Mon: '…', Tue: '…', … }
+      slots: [
+        {
+          id: 'meal-breakfast',
+          label: '🍳 Breakfast',
+          days: {
+            Mon: 'Oats',
+            Tue: 'Vegetable upma',
+            Wed: 'Boiled eggs',
+            Thu: 'Vegetable poha',
+            Fri: 'Vegetable omelette',
+            Sat: 'Oats',
+          },
+        },
+        { id: 'meal-lunch', label: '🍱 Lunch', days: {} },
+        { id: 'meal-snacks', label: '🍎 Snacks', days: {} },
+        { id: 'meal-dinner', label: '🍲 Dinner', days: {} },
+      ],
+    },
+
+    {
       id: 'food-millet',
       sectionId: FOOD,
       type: 'note',
@@ -481,24 +510,6 @@ export default {
       title: '🥚 Boiled eggs',
       tags: [],
       body: '2 boiled eggs',
-    },
-
-    {
-      id: 'food-weekly',
-      sectionId: FOOD,
-      type: 'timetable',
-      title: '🍽️ Weekly Meal Plan',
-      rowHeader: 'Meal',
-      emptyText: 'Not planned yet',
-      tags: [],
-      body: 'Planned week by week: this week’s plan now, and next week’s plan every Sunday',
-      // Fill in what to eat: days: { Mon: '…', Tue: '…', … }
-      slots: [
-        { id: 'meal-breakfast', label: '🍳 Breakfast', days: {} },
-        { id: 'meal-lunch', label: '🍱 Lunch', days: {} },
-        { id: 'meal-snacks', label: '🍎 Snacks', days: {} },
-        { id: 'meal-dinner', label: '🍲 Dinner', days: {} },
-      ],
     },
 
   ],
