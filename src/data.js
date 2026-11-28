@@ -300,6 +300,7 @@ export default {
         { id: 'grocery-frozen-corn', text: 'Frozen sweet corn', done: false },
         { id: 'grocery-mustard-seeds', text: 'Mustard seeds', done: false },
         { id: 'grocery-black-pepper-powder', text: 'Black pepper powder (I already have whole black pepper)', done: false },
+        { id: 'grocery-rajma', text: 'Rajma', done: false },
       ],
     },
 
