@@ -258,6 +258,16 @@ export default {
     },
 
     {
+      id: 'todo-ac-cleaning',
+      sectionId: TODO,
+      type: 'checklist',
+      title: '❄️ AC cleaning',
+      tags: [],
+      body: 'Keeps the indoor air healthier',
+      items: [{ id: 'ac-clean-hyd', text: 'Get the AC in my Hyderabad flat room cleaned', done: false }],
+    },
+
+    {
       id: 'style-waves',
       sectionId: TRACKING,
       type: 'note',
