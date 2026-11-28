@@ -124,6 +124,15 @@ export default {
     },
 
     {
+      id: 'selfcare-vitamin-c',
+      sectionId: SELFCARE,
+      type: 'note',
+      title: '🍊 Vitamin C',
+      tags: [],
+      body: 'Apply it in the morning',
+    },
+
+    {
       id: 'night-routine',
       sectionId: TRACKING,
       type: 'note',
