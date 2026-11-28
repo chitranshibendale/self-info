@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import EntryCard from './components/EntryCard'
+import CardLayout from './components/CardLayout'
 import Motivation from './components/Motivation'
 import data from './data'
 
@@ -52,11 +52,7 @@ export default function App() {
           {visible.length === 0 ? (
             <div className="rounded-2xl border-2 border-dashed border-stone-200 p-12 text-center text-stone-500">Nothing here yet.</div>
           ) : (
-            <div className="grid items-start gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {visible.map((e) => (
-                <EntryCard key={e.id} entry={e} />
-              ))}
-            </div>
+            <CardLayout entries={visible} />
           )}
         </div>
       </main>
