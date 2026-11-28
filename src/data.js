@@ -415,6 +415,24 @@ export default {
     },
 
     {
+      id: 'food-upma-recipe',
+      sectionId: FOOD,
+      type: 'note',
+      title: '🍲 Upma recipe',
+      steps: true,
+      tags: [],
+      body: [
+        'Take 1 cup of rava (sooji), roast it and keep it aside',
+        'Heat oil in a pan',
+        'Add 1 teaspoon of cumin seeds and 1 teaspoon of mustard seeds',
+        'Add chopped onions',
+        'Add chopped carrot, capsicum, beans and green chillies',
+        'Add salt, then water',
+        'Add the roasted rava and cook. Upma is ready! 🎉',
+      ].join('\n'),
+    },
+
+    {
       id: 'food-weekly',
       sectionId: FOOD,
       type: 'timetable',
