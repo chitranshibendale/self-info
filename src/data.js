@@ -291,6 +291,49 @@ export default {
     },
 
     {
+      id: 'tobuy-health-insurance',
+      sectionId: TOBUY,
+      type: 'note',
+      title: '🏥 Health insurance',
+      wide: true,
+      alert: 'Very high priority: buy before the end of December',
+      tags: [],
+      body: '',
+      groups: [
+        {
+          heading: 'Why now',
+          points: [
+            'From January, some policies are changing: I would have to pay 10% of the hospital bill myself',
+            'Until December that rule does not apply, so the full amount gets reimbursed',
+            'Get the policy before any illness is diagnosed',
+          ],
+        },
+        {
+          heading: 'What to look for',
+          points: [
+            'Short waiting period (with many policies you can claim only after about 2 years)',
+            'No co-pay clause',
+            'Cashless treatment',
+            'Medicines are covered',
+            'Fixed premium',
+          ],
+        },
+        {
+          heading: 'Questions to ask',
+          points: [
+            'Individual or family insurance: which is better?',
+            'How much OPD is covered?',
+            'Which Ayurveda hospitals are covered?',
+          ],
+        },
+        {
+          heading: 'Options to compare',
+          points: ['Care Health', 'HDFC ERGO', 'Star Health'],
+        },
+      ],
+    },
+
+    {
       id: 'tobuy-list',
       sectionId: TOBUY,
       type: 'checklist',
