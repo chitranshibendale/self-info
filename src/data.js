@@ -380,6 +380,25 @@ export default {
     },
 
     {
+      id: 'food-oats-recipe',
+      sectionId: FOOD,
+      type: 'note',
+      title: '🥣 Oats breakfast recipe',
+      steps: true,
+      tags: [],
+      body: [
+        'Take 1 scoop of oats in a bowl',
+        'Add 1 teaspoon of soaked chia seeds',
+        'Add cinnamon powder',
+        'Add a pinch of salt',
+        'Add ½ cup of water',
+        'Mix well',
+        'Leave it for 10–12 minutes (instant serving)',
+        'Add chopped banana and 5 dates. Oats breakfast is ready! 🎉',
+      ].join('\n'),
+    },
+
+    {
       id: 'food-weekly',
       sectionId: FOOD,
       type: 'timetable',
