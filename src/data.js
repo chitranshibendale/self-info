@@ -436,6 +436,31 @@ export default {
     },
 
     {
+      id: 'food-poha',
+      sectionId: FOOD,
+      type: 'note',
+      title: '🥕 Vegetable poha',
+      tags: [],
+      body: '',
+      groups: [
+        {
+          heading: 'Ingredients',
+          points: [
+            '½ cup of poha',
+            '½ onion, chopped',
+            '½ carrot, chopped',
+            '½ capsicum, chopped',
+            '2 teaspoons of green peas',
+            '15 peanuts (about 1 teaspoon)',
+            '1 teaspoon of oil',
+            '½ teaspoon of mustard seeds',
+            'Turmeric powder, green chilli and salt',
+          ],
+        },
+      ],
+    },
+
+    {
       id: 'food-egg-breakfasts',
       sectionId: FOOD,
       type: 'note',
