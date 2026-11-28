@@ -122,6 +122,19 @@ export default {
     },
 
     {
+      id: 'hdfc-rm',
+      sectionId: TRACKING,
+      type: 'checklist',
+      title: '🏦 Ask HDFC Relationship Manager',
+      tags: [],
+      body: '',
+      items: [
+        { id: 'hdfc-limit', text: 'Increase the credit card limit', done: false },
+        { id: 'hdfc-upgrade', text: 'Upgrade the credit card', done: false },
+      ],
+    },
+
+    {
       id: 'p-dates',
       sectionId: TRACKING,
       type: 'dates',
