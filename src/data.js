@@ -207,6 +207,21 @@ export default {
     },
 
     {
+      id: 'style-waves',
+      sectionId: TRACKING,
+      type: 'note',
+      title: '💇 Style Waves membership (Bangalore)',
+      alert: 'Balance is going to waste: use it or sell it',
+      tags: [],
+      body: [
+        'Bought a lifetime membership for ₹10,000 while living in Bangalore',
+        'Balance is still left, but I now live in Hyderabad',
+        'Plan: use it on Bangalore visits, or sell the membership',
+        'Stylists: Lolo (the best), then Esha',
+      ].join('\n'),
+    },
+
+    {
       id: 'p-dates',
       sectionId: TRACKING,
       type: 'dates',
