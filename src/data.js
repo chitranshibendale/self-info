@@ -278,7 +278,7 @@ export default {
         { id: 'buy-lipstick', text: 'Lipstick', done: false },
         { id: 'buy-riding-gear', text: 'Riding gear', done: false },
         { id: 'buy-nike', text: 'Nike shoes', done: false },
-        { id: 'buy-running-bra', text: 'Running bra', done: false },
+        { id: 'buy-running-bra', text: 'Running sports bra', done: false },
         { id: 'buy-tongue-cleaner', text: 'Tongue cleaner', done: false },
         { id: 'buy-soap', text: 'Soap', done: false },
         { id: 'buy-soap-stand', text: 'Soap stand', done: false },
