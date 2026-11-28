@@ -434,6 +434,30 @@ export default {
     },
 
     {
+      id: 'food-egg-breakfasts',
+      sectionId: FOOD,
+      type: 'note',
+      title: '🍳 Egg breakfasts',
+      tags: [],
+      body: '',
+      groups: [
+        {
+          heading: '2-egg vegetable omelette',
+          points: [
+            '2 whole eggs',
+            'Onion, tomato, capsicum and spinach',
+            '½ teaspoon of oil',
+            'A pinch of salt and black pepper',
+          ],
+        },
+        {
+          heading: 'Boiled eggs',
+          points: ['2 boiled eggs'],
+        },
+      ],
+    },
+
+    {
       id: 'food-weekly',
       sectionId: FOOD,
       type: 'timetable',
