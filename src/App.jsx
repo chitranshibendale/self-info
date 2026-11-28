@@ -52,7 +52,24 @@ export default function App() {
           {visible.length === 0 ? (
             <div className="rounded-2xl border-2 border-dashed border-stone-200 p-12 text-center text-stone-500">Nothing here yet.</div>
           ) : (
-            <CardLayout entries={visible} />
+            <div className="space-y-8">
+              {visible.some((e) => !e.group) && <CardLayout entries={visible.filter((e) => !e.group)} />}
+              {(current?.groups || []).map((g) => {
+                const inGroup = visible.filter((e) => e.group === g.id)
+                return (
+                  <section key={g.id}>
+                    <h3 className="mb-3 flex items-center gap-2 border-b border-stone-200 pb-2 text-lg font-semibold text-stone-900">
+                      {g.emoji} {g.name}
+                    </h3>
+                    {inGroup.length ? (
+                      <CardLayout entries={inGroup} />
+                    ) : (
+                      <div className="rounded-xl border-2 border-dashed border-stone-200 p-6 text-center text-sm text-stone-400">Nothing added yet</div>
+                    )}
+                  </section>
+                )
+              })}
+            </div>
           )}
         </div>
       </main>
