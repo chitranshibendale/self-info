@@ -173,9 +173,9 @@ export default {
       title: '🏠 Home loan EMI',
       when: 'Once the home is fully constructed',
       status: 'planned',
-      amount: 200000,
+      amountText: '₹2 lakh per month',
       tags: [],
-      body: 'Start paying ₹2 lakh EMI towards the home loan',
+      body: 'Start paying ₹2 lakh per month as EMI towards the home loan',
     },
 
     {
