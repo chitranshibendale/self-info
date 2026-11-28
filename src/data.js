@@ -10,14 +10,18 @@ const SELFCARE = 'sec-selfcare'
 const TRACKING = 'sec-tracking'
 const MONEY = 'sec-money'
 const TODO = 'sec-todo'
+const FOOD = 'sec-food'
+const TOBUY = 'sec-tobuy'
 
 const weekdays = (text) => ({ Mon: text, Tue: text, Wed: text, Thu: text, Fri: text })
 
 export default {
   sections: [
     { id: ROUTINE, name: 'Routine', emoji: '🗓️', color: 'violet' },
+    { id: FOOD, name: 'Food', emoji: '🥗', color: 'emerald' },
     { id: PRIORITIES, name: 'Priorities', emoji: '🔥', color: 'rose' },
     { id: TODO, name: 'To-Do', emoji: '📝', color: 'amber' },
+    { id: TOBUY, name: 'To Buy', emoji: '🛒', color: 'sky' },
     { id: SELFCARE, name: 'Self-care', emoji: '💅', color: 'violet' },
     { id: TRACKING, name: 'Tracking', emoji: '📅', color: 'sky' },
     { id: MONEY, name: 'Money', emoji: '💰', color: 'emerald' },
@@ -168,6 +172,20 @@ export default {
     },
 
     {
+      id: 'memory-books',
+      sectionId: TODO,
+      type: 'checklist',
+      title: '📸 Create memory books',
+      tags: [],
+      body: '',
+      items: [
+        { id: 'mb-coorg', text: 'Coorg trip', done: false },
+        { id: 'mb-ooty', text: 'Ooty trip with parents', done: false },
+        { id: 'mb-vietnam', text: 'Vietnam trip with parents', done: false },
+      ],
+    },
+
+    {
       id: 'p-dates',
       sectionId: TRACKING,
       type: 'dates',
@@ -207,6 +225,43 @@ export default {
         { date: '2026-09-25', amount: 10000 },
         { date: '2026-10-02', amount: 2000 },
       ],
+    },
+
+    {
+      id: 'food-weekly',
+      sectionId: FOOD,
+      type: 'timetable',
+      title: '🍽️ Weekly Meal Plan',
+      rowHeader: 'Meal',
+      emptyText: 'Not planned yet',
+      tags: [],
+      body: '',
+      // Fill in what to eat: days: { Mon: '…', Tue: '…', … }
+      slots: [
+        { id: 'meal-breakfast', label: '🍳 Breakfast', days: {} },
+        { id: 'meal-lunch', label: '🍱 Lunch', days: {} },
+        { id: 'meal-snacks', label: '🍎 Snacks', days: {} },
+        { id: 'meal-dinner', label: '🍲 Dinner', days: {} },
+      ],
+    },
+
+    {
+      id: 'food-millet',
+      sectionId: FOOD,
+      type: 'note',
+      title: '🌾 Remember',
+      tags: [],
+      body: 'Eat millet rotis',
+    },
+
+    {
+      id: 'tobuy-list',
+      sectionId: TOBUY,
+      type: 'checklist',
+      title: '🛒 To Buy',
+      tags: [],
+      body: '',
+      items: [{ id: 'buy-dashcam', text: 'Dash camera for the car', done: false }],
     },
   ],
 }
