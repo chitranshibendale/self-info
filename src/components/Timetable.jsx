@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { DAYS, todayKey } from '../storage'
+import { DAYS, todayKey } from '../utils'
 
 // Soft colours picked by activity name, so the same activity always gets the same colour.
 const TONES = [
@@ -173,7 +173,7 @@ function DayView({ slots, today, nowSlotId }) {
   }
 
   return (
-    <div className="sm:hidden" onClick={(e) => e.stopPropagation()}>
+    <div className="sm:hidden">
       <div className="mb-3 grid grid-cols-7 gap-1">
         {DAYS.map((d) => (
           <button

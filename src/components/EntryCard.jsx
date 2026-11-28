@@ -1,13 +1,12 @@
 import Timetable from './Timetable'
-import { COLORS, ENTRY_TYPES, PLAN_STATUS, formatINR, moneyRemaining } from '../storage'
+import { COLORS, ENTRY_TYPES, PLAN_STATUS, formatINR, moneyRemaining } from '../utils'
 
-export default function EntryCard({ entry, section, showSection, onOpen, onTogglePin, onToggleItem }) {
+export default function EntryCard({ entry, section, showSection }) {
   const lines = (entry.body || '').split('\n').map((l) => l.trim()).filter(Boolean)
 
   return (
     <article
-      onClick={onOpen}
-      className={`group relative min-w-0 ${entry.type === 'timetable' ? 'sm:col-span-2 xl:col-span-3' : ''} flex cursor-pointer flex-col gap-3 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md`}
+      className={`relative min-w-0 ${entry.type === 'timetable' ? 'sm:col-span-2 xl:col-span-3' : ''} flex flex-col gap-3 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm`}
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
@@ -21,24 +20,13 @@ export default function EntryCard({ entry, section, showSection, onOpen, onToggl
           </div>
           <h3 className="text-lg font-semibold leading-snug text-stone-900">{entry.title || 'Untitled'}</h3>
         </div>
-        <button
-          onClick={(e) => {
-            e.stopPropagation()
-            onTogglePin()
-          }}
-          title={entry.pinned ? 'Unpin' : 'Pin to top'}
-          className={`shrink-0 rounded-lg p-1.5 text-lg transition ${
-            entry.pinned ? 'opacity-100' : 'opacity-30 grayscale hover:opacity-80'
-          }`}
-        >
-          📌
-        </button>
+        {entry.pinned && <span className="shrink-0 text-lg" title="Pinned">📌</span>}
       </div>
 
       {entry.type === 'money' && <MoneySummary entry={entry} />}
       {entry.type === 'plan' && <PlanSummary entry={entry} />}
       {entry.type === 'timetable' && <Timetable slots={entry.slots || []} />}
-      {entry.type === 'checklist' && <Checklist items={entry.items || []} onToggle={onToggleItem} />}
+      {entry.type === 'checklist' && <Checklist items={entry.items || []} />}
 
       {lines.length > 0 && (
         <ul className="space-y-1 text-sm text-stone-700">
@@ -103,14 +91,14 @@ function PlanSummary({ entry }) {
   )
 }
 
-function Checklist({ items, onToggle }) {
+function Checklist({ items }) {
   const done = items.filter((i) => i.done).length
   const pct = items.length ? (done / items.length) * 100 : 0
   // Open tasks first (in priority order), finished ones at the bottom.
   const ordered = [...items.map((it, n) => ({ ...it, n: n + 1 }))].sort((a, b) => Number(a.done) - Number(b.done))
 
   return (
-    <div onClick={(e) => e.stopPropagation()} className="cursor-default">
+    <div>
       <div className="mb-2 flex items-center justify-between text-xs text-stone-500">
         <span>{items.length - done} left</span>
         <span>
@@ -123,18 +111,19 @@ function Checklist({ items, onToggle }) {
       <ul className="space-y-1">
         {ordered.map((it) => (
           <li key={it.id}>
-            <label className="flex cursor-pointer items-start gap-3 rounded-lg px-2 py-2 hover:bg-stone-50">
-              <input
-                type="checkbox"
-                checked={!!it.done}
-                onChange={() => onToggle(it.id)}
-                className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-emerald-600"
-              />
+            <div className="flex items-start gap-3 rounded-lg px-2 py-2">
+              <span
+                className={`mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md border text-xs font-bold ${
+                  it.done ? 'border-emerald-600 bg-emerald-600 text-white' : 'border-stone-300 bg-white'
+                }`}
+              >
+                {it.done ? '✓' : ''}
+              </span>
               <span className={`flex-1 text-sm ${it.done ? 'text-stone-400 line-through' : 'text-stone-800'}`}>
                 {!it.done && <span className="mr-1.5 font-semibold text-rose-500">{it.n}.</span>}
                 {it.text}
               </span>
-            </label>
+            </div>
           </li>
         ))}
       </ul>

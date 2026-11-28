@@ -1,6 +1,8 @@
-// Things Claude adds for you. Each item is added to the site ONCE (tracked by its id).
-// After that it is yours: editing or deleting it on the site is permanent and
-// it will not come back from here. Never change an existing id; add new items with new ids.
+// ALL content shown on the Self Info site lives in this file.
+// The site is read-only: to add, change or remove anything, edit this file,
+// commit and push. GitHub Pages redeploys automatically.
+//
+// Entry types: note, money, plan, checklist, timetable (see README.md for fields).
 
 const ROUTINE = 'sec-routine'
 const PRIORITIES = 'sec-priorities'
@@ -23,6 +25,15 @@ export default {
       tags: ['timetable', 'daily'],
       body: '',
       slots: [
+        {
+          id: 'slot-selfcare',
+          label: '✨ Self-care', // a row without fixed times
+          days: {
+            Mon: 'Hair mask + Hair wash',
+            Fri: 'Night: Hair wash + Face mask',
+            Sun: 'Body scrub (mCaffeine)',
+          },
+        },
         {
           id: 'slot-0600',
           start: '06:00',
@@ -83,32 +94,6 @@ export default {
         { id: 'todo-cashback', text: 'Check cashback from Amazon and Nykaa', done: false },
         { id: 'todo-laptop', text: 'Return the office laptop', done: false },
       ],
-    },
-  ],
-
-  // One-time changes to entries that were already added.
-  updates: [
-    {
-      id: 'upd-timetable-selfcare',
-      entryId: 'add-weekly-timetable',
-      apply: (e) =>
-        e.slots?.some((s) => s.id === 'slot-selfcare')
-          ? e
-          : {
-              ...e,
-              slots: [
-                {
-                  id: 'slot-selfcare',
-                  label: '✨ Self-care',
-                  days: {
-                    Mon: 'Hair mask + Hair wash',
-                    Fri: 'Night: Hair wash + Face mask',
-                    Sun: 'Body scrub (mCaffeine)',
-                  },
-                },
-                ...(e.slots || []),
-              ],
-            },
     },
   ],
 }
