@@ -343,6 +343,20 @@ export default {
     },
 
     {
+      id: 'food-millet',
+      sectionId: FOOD,
+      type: 'note',
+      title: '🥗 Food rules',
+      wide: true,
+      banner: 'No sweets · No fast food',
+      tags: [],
+      body: [
+        'Eat millet rotis',
+        'Instead of protein powder, have one Akshayakalpa high-protein milk (just 250 ml, 25 g protein)',
+      ].join('\n'),
+    },
+
+    {
       id: 'food-weekly',
       sectionId: FOOD,
       type: 'timetable',
@@ -350,7 +364,7 @@ export default {
       rowHeader: 'Meal',
       emptyText: 'Not planned yet',
       tags: [],
-      body: '',
+      body: 'Planned week by week: this week’s plan now, and next week’s plan every Sunday',
       // Fill in what to eat: days: { Mon: '…', Tue: '…', … }
       slots: [
         { id: 'meal-breakfast', label: '🍳 Breakfast', days: {} },
@@ -358,15 +372,6 @@ export default {
         { id: 'meal-snacks', label: '🍎 Snacks', days: {} },
         { id: 'meal-dinner', label: '🍲 Dinner', days: {} },
       ],
-    },
-
-    {
-      id: 'food-millet',
-      sectionId: FOOD,
-      type: 'note',
-      title: '🌾 Remember',
-      tags: [],
-      body: 'Eat millet rotis',
     },
 
   ],
