@@ -206,23 +206,36 @@ const DAY_NAMES = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thurs
 
 function SelfCare({ items }) {
   const today = todayKey()
-  const sorted = [...items].sort((a, b) => DAYS.indexOf(a.day) - DAYS.indexOf(b.day))
+  // One card per day, listing everything for that day.
+  const days = DAYS.filter((d) => items.some((it) => it.day === d))
   return (
     <div className="rounded-xl border border-violet-200 bg-violet-50/60 p-4">
       <h4 className="mb-3 text-sm font-semibold text-violet-900">✨ Self-care</h4>
       <ul className="grid gap-2 sm:grid-cols-3">
-        {sorted.map((it) => {
-          const isToday = it.day === today
+        {days.map((day) => {
+          const isToday = day === today
+          const texts = items.filter((it) => it.day === day).map((it) => it.text)
           return (
             <li
-              key={it.day + it.text}
+              key={day}
               className={`rounded-lg border bg-white px-3 py-2.5 ${isToday ? 'border-violet-500 ring-2 ring-violet-300' : 'border-violet-100'}`}
             >
               <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-violet-600">
-                {DAY_NAMES[it.day] || it.day}
+                {DAY_NAMES[day] || day}
                 {isToday && <span className="rounded-full bg-violet-600 px-2 py-0.5 text-[10px] text-white">Today</span>}
               </div>
-              <div className="mt-0.5 text-sm font-medium text-stone-800">{it.text}</div>
+              {texts.length === 1 ? (
+                <div className="mt-0.5 text-sm font-medium text-stone-800">{texts[0]}</div>
+              ) : (
+                <ul className="mt-1 space-y-0.5">
+                  {texts.map((t) => (
+                    <li key={t} className="flex gap-1.5 text-sm font-medium text-stone-800">
+                      <span className="text-violet-400">•</span>
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              )}
             </li>
           )
         })}
