@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import EntryCard from './components/EntryCard'
+import Motivation from './components/Motivation'
 import EntryEditor from './components/EntryEditor'
 import SectionEditor from './components/SectionEditor'
 import { COLORS, exportBackup, formatINR, load, moneyRemaining, parseBackup, save, uid } from './storage'
@@ -244,6 +245,8 @@ export default function App() {
               ＋ New entry
             </button>
           </div>
+
+          {!query && <Motivation />}
 
           {view === ALL && !query && (
             <div className="mb-6 grid grid-cols-3 gap-2 sm:gap-3">
