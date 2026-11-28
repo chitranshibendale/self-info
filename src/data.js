@@ -9,6 +9,7 @@ const PRIORITIES = 'sec-priorities'
 const SELFCARE = 'sec-selfcare'
 const TRACKING = 'sec-tracking'
 const MONEY = 'sec-money'
+const TODO = 'sec-todo'
 
 const weekdays = (text) => ({ Mon: text, Tue: text, Wed: text, Thu: text, Fri: text })
 
@@ -16,6 +17,7 @@ export default {
   sections: [
     { id: ROUTINE, name: 'Routine', emoji: '🗓️', color: 'violet' },
     { id: PRIORITIES, name: 'Priorities', emoji: '🔥', color: 'rose' },
+    { id: TODO, name: 'To-Do', emoji: '📝', color: 'amber' },
     { id: SELFCARE, name: 'Self-care', emoji: '💅', color: 'violet' },
     { id: TRACKING, name: 'Tracking', emoji: '📅', color: 'sky' },
     { id: MONEY, name: 'Money', emoji: '💰', color: 'emerald' },
@@ -133,7 +135,7 @@ export default {
 
     {
       id: 'hdfc-rm',
-      sectionId: TRACKING,
+      sectionId: TODO,
       type: 'checklist',
       title: '🏦 Ask HDFC Relationship Manager',
       tags: [],
@@ -142,6 +144,18 @@ export default {
         { id: 'hdfc-limit', text: 'Increase the credit card limit', done: false },
         { id: 'hdfc-upgrade', text: 'Upgrade the credit card', done: false },
       ],
+    },
+
+    {
+      id: 'home-loan-emi',
+      sectionId: TODO,
+      type: 'plan',
+      title: '🏠 Home loan EMI',
+      when: 'Once the home is fully constructed',
+      status: 'planned',
+      amount: 200000,
+      tags: [],
+      body: 'Start paying ₹2 lakh EMI towards the home loan',
     },
 
     {
