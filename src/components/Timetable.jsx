@@ -58,7 +58,7 @@ export function currentActivity(slots, date = new Date()) {
   return slot ? { slot, text: slot.days?.[day] || '' } : null
 }
 
-export default function Timetable({ slots }) {
+export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free' }) {
   const now = useNow()
   const today = todayKey()
   const mins = now.getHours() * 60 + now.getMinutes()
@@ -97,12 +97,12 @@ export default function Timetable({ slots }) {
           </span>
         </div>
       )}
-      <DayView slots={slots} today={today} nowSlotId={nowSlotId} />
+      <DayView slots={slots} today={today} nowSlotId={nowSlotId} emptyText={emptyText} />
       <div className="hidden overflow-x-auto rounded-xl border border-stone-200 sm:block">
         <table className="w-full min-w-[760px] border-collapse text-sm">
           <thead>
             <tr className="bg-stone-50">
-              <th className="w-28 border-b border-stone-200 px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-stone-500">Time</th>
+              <th className="w-28 border-b border-stone-200 px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-stone-500">{rowHeader}</th>
               {DAYS.map((d) => (
                 <th
                   key={d}
@@ -155,7 +155,7 @@ export default function Timetable({ slots }) {
 }
 
 // Phone layout: pick a day, see that day's schedule as a list.
-function DayView({ slots, today, nowSlotId }) {
+function DayView({ slots, today, nowSlotId, emptyText }) {
   const [day, setDay] = useState(today)
   // Join back-to-back slots with the same activity (e.g. Sat 7–10 PM reels).
   const items = []
@@ -163,7 +163,8 @@ function DayView({ slots, today, nowSlotId }) {
     const text = (s.days?.[day] || '').trim()
     const prev = items[items.length - 1]
     if (s.label) {
-      if (text) items.push({ text, label: s.label, ids: [s.id] })
+      // Named rows (e.g. meals) always show, even when nothing is planned yet.
+      items.push({ text, label: s.label, ids: [s.id] })
       continue
     }
     if (prev && !prev.label && text && prev.text === text) {
@@ -208,7 +209,7 @@ function DayView({ slots, today, nowSlotId }) {
                   it.text ? toneFor(it.text) : 'border-dashed border-stone-200 text-stone-400'
                 } ${isNow ? 'ring-2 ring-emerald-500 ring-offset-1' : ''}`}
               >
-                <span className="flex-1">{it.text || 'Free'}</span>
+                <span className="flex-1">{it.text || emptyText}</span>
                 {isNow && <span className="text-[10px] font-bold uppercase text-emerald-700">● Now</span>}
               </div>
             </li>
