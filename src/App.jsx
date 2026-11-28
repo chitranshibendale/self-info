@@ -3,7 +3,7 @@ import EntryCard from './components/EntryCard'
 import Motivation from './components/Motivation'
 import EntryEditor from './components/EntryEditor'
 import SectionEditor from './components/SectionEditor'
-import { COLORS, exportBackup, formatINR, load, moneyRemaining, parseBackup, save, uid } from './storage'
+import { COLORS, formatINR, load, moneyRemaining, save, uid } from './storage'
 
 const ALL = '__all'
 const PINNED = '__pinned'
@@ -15,7 +15,6 @@ export default function App() {
   const [editingEntry, setEditingEntry] = useState(null)
   const [editingSection, setEditingSection] = useState(null)
   const searchRef = useRef(null)
-  const fileRef = useRef(null)
 
   useEffect(() => save(data), [data])
 
@@ -140,18 +139,6 @@ export default function App() {
     setView(ALL)
   }
 
-  const importBackup = async (file) => {
-    try {
-      const imported = parseBackup(await file.text())
-      if (confirm(`Replace everything with this backup (${imported.entries.length} entries)? Your current data will be overwritten.`)) {
-        setData(imported)
-        setView(ALL)
-      }
-    } catch (err) {
-      alert(`Could not import: ${err.message}`)
-    }
-  }
-
   const countFor = (id) => entries.filter((e) => e.sectionId === id).length
   const heading = query ? `Search: “${query}”` : view === ALL ? 'Everything' : view === PINNED ? 'Pinned' : `${currentSection?.emoji} ${currentSection?.name}`
 
@@ -207,29 +194,8 @@ export default function App() {
             </button>
           </nav>
 
-          <div className="mt-auto hidden space-y-1 border-t border-stone-200 pt-3 lg:block">
-            <p className="px-1 pb-1 text-xs text-stone-400">Saved in this browser only. Export regularly as a backup.</p>
-            <button onClick={() => exportBackup(data)} className="w-full rounded-lg px-3 py-2 text-left text-sm text-stone-700 hover:bg-stone-200/60">
-              ⬇️ Export backup
-            </button>
-            <button onClick={() => fileRef.current?.click()} className="w-full rounded-lg px-3 py-2 text-left text-sm text-stone-700 hover:bg-stone-200/60">
-              ⬆️ Import backup
-            </button>
-          </div>
         </div>
       </aside>
-
-      <input
-        ref={fileRef}
-        type="file"
-        accept="application/json,.json"
-        className="hidden"
-        onChange={(e) => {
-          const f = e.target.files?.[0]
-          if (f) importBackup(f)
-          e.target.value = ''
-        }}
-      />
 
       {/* Main */}
       <main className="safe-bottom min-w-0 flex-1 px-4 py-5 sm:px-8 sm:py-8">
@@ -311,15 +277,6 @@ export default function App() {
             </div>
           )}
 
-          {/* Backup buttons for mobile */}
-          <div className="mt-10 flex flex-wrap justify-center gap-2 text-sm lg:hidden">
-            <button onClick={() => exportBackup(data)} className="rounded-lg border border-stone-300 px-3 py-2 text-stone-700">
-              ⬇️ Export backup
-            </button>
-            <button onClick={() => fileRef.current?.click()} className="rounded-lg border border-stone-300 px-3 py-2 text-stone-700">
-              ⬆️ Import backup
-            </button>
-          </div>
         </div>
       </main>
 

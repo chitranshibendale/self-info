@@ -111,18 +111,3 @@ export function save(data) {
     /* storage full or blocked */
   }
 }
-
-export function exportBackup(data) {
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
-  const a = document.createElement('a')
-  a.href = URL.createObjectURL(blob)
-  a.download = `self-info-backup-${today()}.json`
-  a.click()
-  URL.revokeObjectURL(a.href)
-}
-
-export function parseBackup(text) {
-  const data = JSON.parse(text)
-  if (!Array.isArray(data.sections) || !Array.isArray(data.entries)) throw new Error('Not a Self Info backup file')
-  return data
-}
