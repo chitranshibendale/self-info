@@ -32,6 +32,13 @@ export default function EntryCard({ entry }) {
       {entry.type === 'care' && <CareTracker items={entry.items || []} />}
       {entry.type === 'dates' && <DateLog dates={entry.dates || []} />}
 
+      {entry.alert && (
+        <div className="flex items-start gap-2 rounded-lg border border-rose-300 bg-rose-50 px-3 py-2.5 text-sm font-semibold text-rose-800">
+          <span>⚠️</span>
+          <span>{entry.alert}</span>
+        </div>
+      )}
+
       {lines.length > 0 && entry.steps && (
         <ol className="space-y-2">
           {lines.map((l, i) => (
