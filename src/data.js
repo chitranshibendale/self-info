@@ -11,7 +11,6 @@ const TRACKING = 'sec-tracking'
 const MONEY = 'sec-money'
 const TODO = 'sec-todo'
 const FOOD = 'sec-food'
-const TOBUY = 'sec-tobuy'
 
 const weekdays = (text) => ({ Mon: text, Tue: text, Wed: text, Thu: text, Fri: text })
 
@@ -21,7 +20,6 @@ export default {
     { id: FOOD, name: 'Food', emoji: '🥗', color: 'emerald' },
     { id: PRIORITIES, name: 'Priorities', emoji: '🔥', color: 'rose' },
     { id: TODO, name: 'To-Do', emoji: '📝', color: 'amber' },
-    { id: TOBUY, name: 'To Buy', emoji: '🛒', color: 'sky' },
     { id: SELFCARE, name: 'Self-care', emoji: '💅', color: 'violet' },
     { id: TRACKING, name: 'Tracking', emoji: '📅', color: 'sky' },
     { id: MONEY, name: 'Money', emoji: '💰', color: 'emerald' },
@@ -168,6 +166,49 @@ export default {
     },
 
     {
+      id: 'tobuy-health-insurance',
+      sectionId: TODO,
+      type: 'note',
+      title: '🏥 Health insurance',
+      wide: true,
+      alert: 'Very high priority: buy before the end of December',
+      tags: [],
+      body: '',
+      groups: [
+        {
+          heading: 'Why now',
+          points: [
+            'From January, some policies are changing: I would have to pay 10% of the hospital bill myself',
+            'Until December that rule does not apply, so the full amount gets reimbursed',
+            'Get the policy before any illness is diagnosed',
+          ],
+        },
+        {
+          heading: 'What to look for',
+          points: [
+            'Short waiting period (with many policies you can claim only after about 2 years)',
+            'No co-pay clause',
+            'Cashless treatment',
+            'Medicines are covered',
+            'Fixed premium',
+          ],
+        },
+        {
+          heading: 'Questions to ask',
+          points: [
+            'Individual or family insurance: which is better?',
+            'How much OPD is covered?',
+            'Which Ayurveda hospitals are covered?',
+          ],
+        },
+        {
+          heading: 'Options to compare',
+          points: ['Care Health', 'HDFC ERGO', 'Star Health'],
+        },
+      ],
+    },
+
+    {
       id: 'hdfc-rm',
       sectionId: TODO,
       type: 'checklist',
@@ -204,6 +245,16 @@ export default {
         { id: 'mb-ooty', text: 'Ooty trip with parents', done: false },
         { id: 'mb-vietnam', text: 'Vietnam trip with parents', done: false },
       ],
+    },
+
+    {
+      id: 'todo-dashcam',
+      sectionId: TODO,
+      type: 'checklist',
+      title: '🚗 Dash camera',
+      tags: [],
+      body: '',
+      items: [{ id: 'buy-dashcam', text: 'Buy a dash camera for the car', done: false }],
     },
 
     {
@@ -290,57 +341,5 @@ export default {
       body: 'Eat millet rotis',
     },
 
-    {
-      id: 'tobuy-health-insurance',
-      sectionId: TOBUY,
-      type: 'note',
-      title: '🏥 Health insurance',
-      wide: true,
-      alert: 'Very high priority: buy before the end of December',
-      tags: [],
-      body: '',
-      groups: [
-        {
-          heading: 'Why now',
-          points: [
-            'From January, some policies are changing: I would have to pay 10% of the hospital bill myself',
-            'Until December that rule does not apply, so the full amount gets reimbursed',
-            'Get the policy before any illness is diagnosed',
-          ],
-        },
-        {
-          heading: 'What to look for',
-          points: [
-            'Short waiting period (with many policies you can claim only after about 2 years)',
-            'No co-pay clause',
-            'Cashless treatment',
-            'Medicines are covered',
-            'Fixed premium',
-          ],
-        },
-        {
-          heading: 'Questions to ask',
-          points: [
-            'Individual or family insurance: which is better?',
-            'How much OPD is covered?',
-            'Which Ayurveda hospitals are covered?',
-          ],
-        },
-        {
-          heading: 'Options to compare',
-          points: ['Care Health', 'HDFC ERGO', 'Star Health'],
-        },
-      ],
-    },
-
-    {
-      id: 'tobuy-list',
-      sectionId: TOBUY,
-      type: 'checklist',
-      title: '🛒 To Buy',
-      tags: [],
-      body: '',
-      items: [{ id: 'buy-dashcam', text: 'Dash camera for the car', done: false }],
-    },
   ],
 }
