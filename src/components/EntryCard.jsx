@@ -164,7 +164,11 @@ function PlanSummary({ entry }) {
     <div className="flex flex-wrap items-center gap-2 text-sm">
       <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${st.cls}`}>{st.label}</span>
       {entry.when && <span className="text-stone-600">🗓 {entry.when}</span>}
-      {Number(entry.amount) > 0 && <span className="font-semibold text-stone-800">{formatINR(entry.amount)}</span>}
+      {entry.amountText ? (
+        <span className="font-semibold text-stone-800">{entry.amountText}</span>
+      ) : (
+        Number(entry.amount) > 0 && <span className="font-semibold text-stone-800">{formatINR(entry.amount)}</span>
+      )}
     </div>
   )
 }
