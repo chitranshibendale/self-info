@@ -399,7 +399,7 @@ export default {
             Tue: 'Brown rice + rajma + curd',
             Wed: '2 chapati + bhindi + curd',
             Thu: '2 chapati + palak (spinach) + curd',
-            Fri: '2 chapati + methi (fenugreek) + curd',
+            Fri: '2 chapati + matar sabji + curd',
             Sat: '2 chapati + broccoli + curd',
           },
         },
@@ -408,7 +408,7 @@ export default {
           label: '🍲 Dinner',
           days: {
             Mon: 'Moong dal khichdi + salad',
-            Tue: 'Green vegetable or matar sabji + salad',
+            Tue: '2 chapati + methi (fenugreek) + curd + salad',
             Wed: 'Carrot-tomato soup with paneer + salad',
             Thu: 'Vegetable dalia + salad',
             Fri: 'Rajma + salad',
