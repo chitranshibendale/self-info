@@ -125,7 +125,7 @@ export default {
       id: 'p-dates',
       sectionId: TRACKING,
       type: 'dates',
-      title: 'P date',
+      title: 'P Date',
       tags: [],
       body: '',
       dates: [

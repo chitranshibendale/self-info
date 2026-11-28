@@ -84,24 +84,11 @@ export function DateLog({ dates }) {
     .map((d) => ({ from: parse(d.from), to: d.to ? parse(d.to) : null, reminder: d.reminder }))
     .sort((a, b) => a.from - b.from)
     .map((r, i, arr) => ({ ...r, gap: i > 0 ? daysBetween(arr[i - 1].from, r.from) : null }))
-  const latest = rows[rows.length - 1]
   const byYear = {}
   for (const r of [...rows].reverse()) (byYear[r.from.getFullYear()] ||= []).push(r)
 
   return (
     <div className="space-y-4">
-      {latest && (
-        <div className="text-sm">
-          <div className="rounded-lg bg-stone-900 px-3 py-2.5 text-white">
-            <div className="text-[11px] font-medium uppercase tracking-wide text-stone-400">Latest</div>
-            <div className="font-semibold">
-              {fmtDate(latest.from, false)}
-              {latest.to && ` – ${fmtDate(latest.to, false)}`}
-            </div>
-          </div>
-        </div>
-      )}
-
       {Object.keys(byYear)
         .sort((a, b) => b - a)
         .map((year) => (
