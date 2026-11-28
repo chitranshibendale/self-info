@@ -40,7 +40,7 @@ export default {
         { day: 'Mon', text: 'Hair wash + Hair mask' },
         { day: 'Fri', text: 'Hair wash + Face mask (at night)' },
         { day: 'Sun', text: 'Body scrub (mCaffeine)' },
-        { day: 'Sun', text: 'Apply glycolic acid on armpits' },
+        { day: 'Sun', text: 'Apply glycolic acid on underarms' },
       ],
       slots: [
         {
@@ -124,7 +124,14 @@ export default {
       type: 'note',
       title: '🧴 Glycolic acid',
       tags: [],
-      body: 'Use it on the armpits only at night\nAvoid daytime use: the heat makes the skin’s pH worse',
+      alert: 'Do not use it more than once a week',
+      body: [
+        'Use once a week',
+        'Use only at night (daytime heat makes the skin’s pH worse)',
+        'Apply with your fingers on clean skin',
+        'Where: neck, underarms, face and knees',
+        'Apply moisturiser afterwards',
+      ].join('\n'),
     },
 
     {
