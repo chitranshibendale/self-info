@@ -32,6 +32,12 @@ export default function EntryCard({ entry }) {
       {entry.type === 'care' && <CareTracker items={entry.items || []} />}
       {entry.type === 'dates' && <DateLog dates={entry.dates || []} />}
 
+      {entry.banner && (
+        <div className="rounded-xl bg-gradient-to-r from-rose-600 to-orange-500 px-4 py-3 text-center text-lg font-black uppercase tracking-wide text-white shadow-sm sm:text-xl">
+          {entry.banner}
+        </div>
+      )}
+
       {entry.alert && (
         <div className="flex items-start gap-2 rounded-lg border border-rose-300 bg-rose-50 px-3 py-2.5 text-sm font-semibold text-rose-800">
           <span>⚠️</span>
