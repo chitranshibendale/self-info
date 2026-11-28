@@ -298,6 +298,7 @@ export default {
         { id: 'grocery-bananas', text: 'Bananas', done: false },
         { id: 'grocery-frozen-peas', text: 'Frozen matar (green peas)', done: false },
         { id: 'grocery-frozen-corn', text: 'Frozen sweet corn', done: false },
+        { id: 'grocery-mustard-seeds', text: 'Mustard seeds', done: false },
       ],
     },
 
