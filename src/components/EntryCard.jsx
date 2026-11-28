@@ -1,7 +1,7 @@
 import Timetable from './Timetable'
 import { COLORS, ENTRY_TYPES, PLAN_STATUS, formatINR, moneyRemaining } from '../storage'
 
-export default function EntryCard({ entry, section, showSection, onOpen, onTogglePin }) {
+export default function EntryCard({ entry, section, showSection, onOpen, onTogglePin, onToggleItem }) {
   const lines = (entry.body || '').split('\n').map((l) => l.trim()).filter(Boolean)
 
   return (
@@ -38,6 +38,7 @@ export default function EntryCard({ entry, section, showSection, onOpen, onToggl
       {entry.type === 'money' && <MoneySummary entry={entry} />}
       {entry.type === 'plan' && <PlanSummary entry={entry} />}
       {entry.type === 'timetable' && <Timetable slots={entry.slots || []} />}
+      {entry.type === 'checklist' && <Checklist items={entry.items || []} onToggle={onToggleItem} />}
 
       {lines.length > 0 && (
         <ul className="space-y-1 text-sm text-stone-700">
@@ -98,6 +99,45 @@ function PlanSummary({ entry }) {
       <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${st.cls}`}>{st.label}</span>
       {entry.when && <span className="text-stone-600">🗓 {entry.when}</span>}
       {Number(entry.amount) > 0 && <span className="font-semibold text-stone-800">{formatINR(entry.amount)}</span>}
+    </div>
+  )
+}
+
+function Checklist({ items, onToggle }) {
+  const done = items.filter((i) => i.done).length
+  const pct = items.length ? (done / items.length) * 100 : 0
+  // Open tasks first (in priority order), finished ones at the bottom.
+  const ordered = [...items.map((it, n) => ({ ...it, n: n + 1 }))].sort((a, b) => Number(a.done) - Number(b.done))
+
+  return (
+    <div onClick={(e) => e.stopPropagation()} className="cursor-default">
+      <div className="mb-2 flex items-center justify-between text-xs text-stone-500">
+        <span>{items.length - done} left</span>
+        <span>
+          {done}/{items.length} done
+        </span>
+      </div>
+      <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-stone-200">
+        <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${pct}%` }} />
+      </div>
+      <ul className="space-y-1">
+        {ordered.map((it) => (
+          <li key={it.id}>
+            <label className="flex cursor-pointer items-start gap-3 rounded-lg px-2 py-2 hover:bg-stone-50">
+              <input
+                type="checkbox"
+                checked={!!it.done}
+                onChange={() => onToggle(it.id)}
+                className="mt-0.5 h-5 w-5 shrink-0 cursor-pointer accent-emerald-600"
+              />
+              <span className={`flex-1 text-sm ${it.done ? 'text-stone-400 line-through' : 'text-stone-800'}`}>
+                {!it.done && <span className="mr-1.5 font-semibold text-rose-500">{it.n}.</span>}
+                {it.text}
+              </span>
+            </label>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }

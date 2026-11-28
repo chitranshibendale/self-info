@@ -17,6 +17,7 @@ export const ENTRY_TYPES = {
   note: { label: 'Note', icon: '📝' },
   money: { label: 'Money', icon: '💰' },
   plan: { label: 'Plan / Goal', icon: '🎯' },
+  checklist: { label: 'To-do list', icon: '✅' },
   timetable: { label: 'Timetable', icon: '🗓️' },
 }
 

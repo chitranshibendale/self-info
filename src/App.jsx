@@ -34,7 +34,7 @@ export default function App() {
     if (q) {
       // Search always looks across everything.
       list = list.filter((e) =>
-        [e.title, e.body, e.person, e.when, sectionById[e.sectionId]?.name, ...(e.tags || []), ...(e.slots || []).flatMap((sl) => Object.values(sl.days || {}))]
+        [e.title, e.body, e.person, e.when, sectionById[e.sectionId]?.name, ...(e.tags || []), ...(e.slots || []).flatMap((sl) => Object.values(sl.days || {})), ...(e.items || []).map((it) => it.text)]
           .filter(Boolean)
           .some((f) => String(f).toLowerCase().includes(q)),
       )
@@ -53,7 +53,8 @@ export default function App() {
       else owedToMe += r
     }
     const openPlans = entries.filter((e) => e.type === 'plan' && e.status !== 'done').length
-    return { owedToMe, iOwe, openPlans }
+    const todosLeft = entries.filter((e) => e.type === 'checklist').reduce((n, e) => n + (e.items || []).filter((i) => !i.done).length, 0)
+    return { owedToMe, iOwe, openPlans, todosLeft }
   }, [entries])
 
   const newEntry = useCallback(() => {
@@ -70,6 +71,7 @@ export default function App() {
       direction: 'owedToMe',
       status: 'planned',
       slots: [],
+      items: [],
     })
   }, [sections, currentSection])
 
@@ -105,6 +107,14 @@ export default function App() {
     setData((d) => ({ ...d, entries: d.entries.filter((x) => x.id !== id) }))
     setEditingEntry(null)
   }
+
+  const toggleItem = (entryId, itemId) =>
+    setData((d) => ({
+      ...d,
+      entries: d.entries.map((x) =>
+        x.id === entryId ? { ...x, items: (x.items || []).map((it) => (it.id === itemId ? { ...it, done: !it.done } : it)) } : x,
+      ),
+    }))
 
   const togglePin = (id) =>
     setData((d) => ({ ...d, entries: d.entries.map((x) => (x.id === id ? { ...x, pinned: !x.pinned } : x)) }))
@@ -249,7 +259,8 @@ export default function App() {
           {!query && <Motivation />}
 
           {view === ALL && !query && (
-            <div className="mb-6 grid grid-cols-3 gap-2 sm:gap-3">
+            <div className="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3">
+              <Stat label="To-dos left" value={totals.todosLeft} tone="text-emerald-600" />
               <Stat label="Others owe me" value={formatINR(totals.owedToMe)} tone="text-rose-600" />
               <Stat label="I owe others" value={formatINR(totals.iOwe)} tone="text-amber-600" />
               <Stat label="Open plans & goals" value={totals.openPlans} tone="text-sky-600" />
@@ -294,6 +305,7 @@ export default function App() {
                   showSection={view === ALL || view === PINNED || !!query}
                   onOpen={() => setEditingEntry(e)}
                   onTogglePin={() => togglePin(e.id)}
+                  onToggleItem={(itemId) => toggleItem(e.id, itemId)}
                 />
               ))}
             </div>

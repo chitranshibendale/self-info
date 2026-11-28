@@ -142,6 +142,7 @@ export default function EntryEditor({ entry, sections, onSave, onDelete, onClose
           </div>
         )}
 
+        {e.type === 'checklist' && <ItemsEditor items={e.items || []} onChange={(items) => set({ items })} />}
         {e.type === 'timetable' && <SlotsEditor slots={e.slots || []} onChange={(slots) => set({ slots })} />}
 
         <div>
@@ -246,6 +247,60 @@ function SlotsEditor({ slots, onChange }) {
         </table>
         <button type="button" onClick={addRow} className="mt-1 rounded-lg px-2 py-1 text-xs font-medium text-stone-700 hover:bg-stone-200">
           + Add time slot
+        </button>
+      </div>
+    </div>
+  )
+}
+
+function ItemsEditor({ items, onChange }) {
+  const [text, setText] = useState('')
+  const add = () => {
+    if (!text.trim()) return
+    onChange([...items, { id: uid(), text: text.trim(), done: false }])
+    setText('')
+  }
+  const move = (i, dir) => {
+    const j = i + dir
+    if (j < 0 || j >= items.length) return
+    const next = [...items]
+    ;[next[i], next[j]] = [next[j], next[i]]
+    onChange(next)
+  }
+  const update = (id, patch) => onChange(items.map((x) => (x.id === id ? { ...x, ...patch } : x)))
+
+  return (
+    <div>
+      <span className={label}>Tasks — top = highest priority (use ↑ ↓ to reorder)</span>
+      <ul className="space-y-1.5">
+        {items.map((it, i) => (
+          <li key={it.id} className="flex items-center gap-2">
+            <input type="checkbox" checked={!!it.done} onChange={(ev) => update(it.id, { done: ev.target.checked })} className="h-5 w-5 shrink-0 accent-emerald-600" />
+            <span className="w-5 shrink-0 text-right text-xs font-semibold text-rose-500">{i + 1}.</span>
+            <input className={input} value={it.text} onChange={(ev) => update(it.id, { text: ev.target.value })} />
+            <div className="flex shrink-0 text-stone-400">
+              <button type="button" onClick={() => move(i, -1)} className="px-1.5 py-1 hover:text-stone-900" title="Higher priority">↑</button>
+              <button type="button" onClick={() => move(i, 1)} className="px-1.5 py-1 hover:text-stone-900" title="Lower priority">↓</button>
+              <button type="button" onClick={() => onChange(items.filter((x) => x.id !== it.id))} className="px-1.5 py-1 hover:text-rose-600" title="Remove">✕</button>
+            </div>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-2 flex gap-2">
+        <input
+          className={input}
+          value={text}
+          placeholder="New task…"
+          onChange={(ev) => setText(ev.target.value)}
+          onKeyDown={(ev) => {
+            if (ev.key === 'Enter') {
+              ev.preventDefault()
+              add()
+            }
+          }}
+        />
+        <button type="button" onClick={add} className="shrink-0 rounded-lg bg-emerald-600 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-700">
+          + Add
         </button>
       </div>
     </div>
