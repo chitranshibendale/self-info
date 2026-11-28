@@ -373,6 +373,20 @@ export default {
     },
 
     {
+      id: 'food-millet',
+      sectionId: FOOD,
+      type: 'note',
+      title: '🥗 Food rules',
+      wide: true,
+      banner: 'No sweets · No fast food',
+      tags: [],
+      body: [
+        'Eat millet rotis',
+        'Instead of protein powder, have one Akshayakalpa high-protein milk (just 250 ml, 25 g protein)',
+      ].join('\n'),
+    },
+
+    {
       id: 'food-weekly',
       sectionId: FOOD,
       type: 'timetable',
@@ -380,12 +394,7 @@ export default {
       rowHeader: 'Meal',
       emptyText: 'Not planned yet',
       tags: [],
-      body: [
-        'Planned week by week: this week’s plan now, and next week’s plan every Sunday',
-        'Every breakfast: 1 amla + 1 fruit',
-        'Every lunch: curd',
-        'Every dinner: salad with carrot, cucumber and beetroot',
-      ].join('\n'),
+      body: 'Planned week by week: this week’s plan now, and next week’s plan every Sunday',
       // Fill in what to eat: days: { Mon: '…', Tue: '…', … }
       slots: [
         {
@@ -425,20 +434,6 @@ export default {
           },
         },
       ],
-    },
-
-    {
-      id: 'food-millet',
-      sectionId: FOOD,
-      type: 'note',
-      title: '🥗 Food rules',
-      wide: true,
-      banner: 'No sweets · No fast food',
-      tags: [],
-      body: [
-        'Eat millet rotis',
-        'Instead of protein powder, have one Akshayakalpa high-protein milk (just 250 ml, 25 g protein)',
-      ].join('\n'),
     },
 
     {
