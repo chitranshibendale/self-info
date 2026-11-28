@@ -15,6 +15,8 @@ export const ENTRY_TYPES = {
   plan: { label: 'Plan / Goal', icon: '🎯' },
   checklist: { label: 'To-do list', icon: '✅' },
   timetable: { label: 'Timetable', icon: '🗓️' },
+  care: { label: 'Self-care tracker', icon: '💅' },
+  dates: { label: 'Date log', icon: '📅' },
 }
 
 export const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']

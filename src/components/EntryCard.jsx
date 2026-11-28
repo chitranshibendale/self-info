@@ -1,4 +1,5 @@
 import Timetable from './Timetable'
+import { CareTracker, DateLog } from './Trackers'
 import { DAYS, todayKey, PLAN_STATUS, formatINR, moneyRemaining } from '../utils'
 
 export default function EntryCard({ entry }) {
@@ -20,8 +21,21 @@ export default function EntryCard({ entry }) {
       {entry.type === 'timetable' && <Timetable slots={entry.slots || []} />}
       {entry.type === 'timetable' && entry.selfCare?.length > 0 && <SelfCare items={entry.selfCare} />}
       {entry.type === 'checklist' && <Checklist items={entry.items || []} />}
+      {entry.type === 'care' && <CareTracker items={entry.items || []} />}
+      {entry.type === 'dates' && <DateLog dates={entry.dates || []} />}
 
-      {lines.length > 0 && (
+      {lines.length > 0 && entry.steps && (
+        <ol className="space-y-2">
+          {lines.map((l, i) => (
+            <li key={i} className="flex items-center gap-3">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-stone-900 text-xs font-bold text-white">{i + 1}</span>
+              <span className="text-sm font-medium text-stone-800">{l}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+
+      {lines.length > 0 && !entry.steps && (
         <ul className="space-y-1 text-sm text-stone-700">
           {lines.slice(0, 6).map((l, i) => (
             <li key={i} className="flex gap-2">
