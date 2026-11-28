@@ -36,6 +36,7 @@ const toMin = (hhmm) => {
 
 // True if `now` (minutes) falls inside a slot. Handles slots past midnight, like 10 PM–6 AM.
 const inSlot = (slot, now) => {
+  if (!slot.start || !slot.end) return false // e.g. the Self-care row has no fixed time
   const s = toMin(slot.start)
   const e = toMin(slot.end)
   return s < e ? now >= s && now < e : now >= s || now < e
@@ -119,7 +120,7 @@ export default function Timetable({ slots }) {
             {slots.map((slot, i) => (
               <tr key={slot.id} className={slot.id === nowSlotId ? 'bg-emerald-50/50' : ''}>
                 <td className="whitespace-nowrap border-b border-stone-100 px-3 py-2 align-top text-xs font-medium text-stone-600">
-                  {fmtTime(slot.start)} – {fmtTime(slot.end)}
+                  {slot.label ? <span className="font-semibold text-stone-800">{slot.label}</span> : `${fmtTime(slot.start)} – ${fmtTime(slot.end)}`}
                   {slot.id === nowSlotId && <div className="mt-0.5 text-[10px] font-semibold uppercase text-emerald-600">● now</div>}
                 </td>
                 {DAYS.map((d) => {
@@ -161,7 +162,11 @@ function DayView({ slots, today, nowSlotId }) {
   for (const s of slots) {
     const text = (s.days?.[day] || '').trim()
     const prev = items[items.length - 1]
-    if (prev && text && prev.text === text) {
+    if (s.label) {
+      if (text) items.push({ text, label: s.label, ids: [s.id] })
+      continue
+    }
+    if (prev && !prev.label && text && prev.text === text) {
       prev.end = s.end
       prev.ids.push(s.id)
     } else items.push({ text, start: s.start, end: s.end, ids: [s.id] })
@@ -189,8 +194,14 @@ function DayView({ slots, today, nowSlotId }) {
           return (
             <li key={i} className="flex items-stretch gap-3">
               <div className="w-20 shrink-0 pt-2 text-right text-xs font-medium leading-tight text-stone-500">
-                {fmtTime(it.start)}
-                <div className="text-stone-400">{fmtTime(it.end)}</div>
+                {it.label ? (
+                  <span className="font-semibold text-stone-800">{it.label}</span>
+                ) : (
+                  <>
+                    {fmtTime(it.start)}
+                    <div className="text-stone-400">{fmtTime(it.end)}</div>
+                  </>
+                )}
               </div>
               <div
                 className={`flex flex-1 items-center rounded-lg border px-3 py-2.5 text-sm font-medium ${

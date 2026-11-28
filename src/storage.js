@@ -72,7 +72,7 @@ function readSaved() {
   return empty()
 }
 
-// Items listed in additions.js are added once. Their ids are remembered in
+// Items and updates listed in additions.js are applied once. Their ids are remembered in
 // `applied`, so an item you later edit or delete is never re-added.
 function mergeAdditions(data) {
   const applied = new Set(data.applied || [])
@@ -88,6 +88,13 @@ function mergeAdditions(data) {
     if (applied.has(e.id)) continue
     if (!entries.some((x) => x.id === e.id)) entries.unshift({ ...e, createdAt: now, updatedAt: now })
     applied.add(e.id)
+  }
+  // One-time changes to things that were already added (e.g. a new timetable row).
+  for (const u of additions.updates || []) {
+    if (applied.has(u.id)) continue
+    const i = entries.findIndex((x) => x.id === u.entryId)
+    if (i >= 0) entries[i] = { ...u.apply(entries[i]), updatedAt: now }
+    applied.add(u.id)
   }
   return { ...data, sections, entries, applied: [...applied] }
 }

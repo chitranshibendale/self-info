@@ -225,8 +225,16 @@ function SlotsEditor({ slots, onChange }) {
           <tbody>
             {slots.map((s, i) => (
               <tr key={s.id}>
-                <td><input type="time" className={cell} value={s.start} onChange={(ev) => update(s.id, { start: ev.target.value })} /></td>
-                <td><input type="time" className={cell} value={s.end} onChange={(ev) => update(s.id, { end: ev.target.value })} /></td>
+                {s.label !== undefined ? (
+                  <td colSpan={2}>
+                    <input className={cell} value={s.label} placeholder="Row name" onChange={(ev) => update(s.id, { label: ev.target.value })} />
+                  </td>
+                ) : (
+                  <>
+                    <td><input type="time" className={cell} value={s.start} onChange={(ev) => update(s.id, { start: ev.target.value })} /></td>
+                    <td><input type="time" className={cell} value={s.end} onChange={(ev) => update(s.id, { end: ev.target.value })} /></td>
+                  </>
+                )}
                 {DAYS.map((d) => (
                   <td key={d}>
                     <input
@@ -247,6 +255,9 @@ function SlotsEditor({ slots, onChange }) {
         </table>
         <button type="button" onClick={addRow} className="mt-1 rounded-lg px-2 py-1 text-xs font-medium text-stone-700 hover:bg-stone-200">
           + Add time slot
+        </button>
+        <button type="button" onClick={() => onChange([...slots, { id: uid(), label: '', days: {} }])} className="mt-1 rounded-lg px-2 py-1 text-xs font-medium text-stone-700 hover:bg-stone-200">
+          + Add row without time (like Self-care)
         </button>
       </div>
     </div>
