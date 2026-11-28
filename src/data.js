@@ -6,6 +6,8 @@
 
 const ROUTINE = 'sec-routine'
 const PRIORITIES = 'sec-priorities'
+const SELFCARE = 'sec-selfcare'
+const TRACKING = 'sec-tracking'
 
 const weekdays = (text) => ({ Mon: text, Tue: text, Wed: text, Thu: text, Fri: text })
 
@@ -13,6 +15,8 @@ export default {
   sections: [
     { id: ROUTINE, name: 'Routine', emoji: '🗓️', color: 'violet' },
     { id: PRIORITIES, name: 'Priorities', emoji: '🔥', color: 'rose' },
+    { id: SELFCARE, name: 'Self-care', emoji: '💅', color: 'violet' },
+    { id: TRACKING, name: 'Tracking', emoji: '📅', color: 'sky' },
   ],
 
   entries: [
@@ -88,6 +92,48 @@ export default {
         { id: 'todo-work-contribution', text: 'Fill work contribution', done: false },
         { id: 'todo-cashback', text: 'Check cashback from Amazon and Nykaa', done: false },
         { id: 'todo-laptop', text: 'Return the office laptop', done: false },
+      ],
+    },
+
+    {
+      id: 'selfcare-tracker',
+      sectionId: SELFCARE,
+      type: 'care',
+      title: 'Self-care Tracker',
+      tags: [],
+      body: '',
+      // history: every date it was done ('YYYY-MM-DD'). Add new dates to the list.
+      items: [
+        { name: 'Full body wax', every: { months: 1 }, history: ['2026-11-21'] },
+        { name: 'Threading', every: { months: 1 }, history: ['2026-11-21'] },
+      ],
+    },
+
+    {
+      id: 'night-routine',
+      sectionId: TRACKING,
+      type: 'note',
+      title: '🌙 Every night, before sleep',
+      steps: true,
+      tags: [],
+      body: 'Brush\nFace wash\nThen sleep',
+    },
+
+    {
+      id: 'p-dates',
+      sectionId: TRACKING,
+      type: 'dates',
+      title: 'P',
+      tags: [],
+      body: '',
+      dates: [
+        { from: '2026-01-14' },
+        { from: '2026-02-22' },
+        { from: '2026-04-15' },
+        { from: '2026-05-22' },
+        { from: '2026-07-05' },
+        { from: '2026-09-01' },
+        { from: '2026-10-26', to: '2026-11-20' },
       ],
     },
   ],
