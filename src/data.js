@@ -21,19 +21,15 @@ export default {
       sectionId: ROUTINE,
       type: 'timetable',
       title: 'Weekly Timetable',
-      pinned: true,
       tags: ['timetable', 'daily'],
       body: '',
+      // Shown in a box below the timetable, not inside it.
+      selfCare: [
+        { day: 'Mon', text: 'Hair wash + Hair mask' },
+        { day: 'Fri', text: 'Hair wash + Face mask (at night)' },
+        { day: 'Sun', text: 'Body scrub (mCaffeine)' },
+      ],
       slots: [
-        {
-          id: 'slot-selfcare',
-          label: '✨ Self-care', // a row without fixed times
-          days: {
-            Mon: 'Hair mask + Hair wash',
-            Fri: 'Night: Hair wash + Face mask',
-            Sun: 'Body scrub (mCaffeine)',
-          },
-        },
         {
           id: 'slot-0600',
           start: '06:00',
@@ -84,7 +80,6 @@ export default {
       sectionId: PRIORITIES,
       type: 'checklist',
       title: 'Priority To-Dos',
-      pinned: true,
       tags: ['priority', 'todo'],
       body: '',
       items: [

@@ -1,7 +1,7 @@
 import Timetable from './Timetable'
-import { COLORS, ENTRY_TYPES, PLAN_STATUS, formatINR, moneyRemaining } from '../utils'
+import { DAYS, todayKey, PLAN_STATUS, formatINR, moneyRemaining } from '../utils'
 
-export default function EntryCard({ entry, section, showSection }) {
+export default function EntryCard({ entry }) {
   const lines = (entry.body || '').split('\n').map((l) => l.trim()).filter(Boolean)
 
   return (
@@ -10,14 +10,6 @@ export default function EntryCard({ entry, section, showSection }) {
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
-          <div className="mb-1 flex flex-wrap items-center gap-1.5 text-xs text-stone-500">
-            <span>{ENTRY_TYPES[entry.type]?.icon}</span>
-            {showSection && section && (
-              <span className={`rounded-full border px-2 py-0.5 ${COLORS[section.color] || COLORS.stone}`}>
-                {section.emoji} {section.name}
-              </span>
-            )}
-          </div>
           <h3 className="text-lg font-semibold leading-snug text-stone-900">{entry.title || 'Untitled'}</h3>
         </div>
         {entry.pinned && <span className="shrink-0 text-lg" title="Pinned">📌</span>}
@@ -26,6 +18,7 @@ export default function EntryCard({ entry, section, showSection }) {
       {entry.type === 'money' && <MoneySummary entry={entry} />}
       {entry.type === 'plan' && <PlanSummary entry={entry} />}
       {entry.type === 'timetable' && <Timetable slots={entry.slots || []} />}
+      {entry.type === 'timetable' && entry.selfCare?.length > 0 && <SelfCare items={entry.selfCare} />}
       {entry.type === 'checklist' && <Checklist items={entry.items || []} />}
 
       {lines.length > 0 && (
@@ -126,6 +119,35 @@ function Checklist({ items }) {
             </div>
           </li>
         ))}
+      </ul>
+    </div>
+  )
+}
+
+const DAY_NAMES = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday', Sun: 'Sunday' }
+
+function SelfCare({ items }) {
+  const today = todayKey()
+  const sorted = [...items].sort((a, b) => DAYS.indexOf(a.day) - DAYS.indexOf(b.day))
+  return (
+    <div className="rounded-xl border border-violet-200 bg-violet-50/60 p-4">
+      <h4 className="mb-3 text-sm font-semibold text-violet-900">✨ Self-care</h4>
+      <ul className="grid gap-2 sm:grid-cols-3">
+        {sorted.map((it) => {
+          const isToday = it.day === today
+          return (
+            <li
+              key={it.day + it.text}
+              className={`rounded-lg border bg-white px-3 py-2.5 ${isToday ? 'border-violet-500 ring-2 ring-violet-300' : 'border-violet-100'}`}
+            >
+              <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-violet-600">
+                {DAY_NAMES[it.day] || it.day}
+                {isToday && <span className="rounded-full bg-violet-600 px-2 py-0.5 text-[10px] text-white">Today</span>}
+              </div>
+              <div className="mt-0.5 text-sm font-medium text-stone-800">{it.text}</div>
+            </li>
+          )
+        })}
       </ul>
     </div>
   )
