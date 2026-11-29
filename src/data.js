@@ -224,13 +224,7 @@ export default {
       tags: [],
       body: '',
       items: [
-        { id: 'grocery-cinnamon', text: 'Cinnamon powder', done: false },
-        { id: 'grocery-bananas', text: 'Bananas', done: false },
-        { id: 'grocery-frozen-peas', text: 'Frozen matar (green peas)', done: false },
         { id: 'grocery-frozen-corn', text: 'Frozen sweet corn', done: false },
-        { id: 'grocery-mustard-seeds', text: 'Mustard seeds', done: false },
-        { id: 'grocery-black-pepper-powder', text: 'Black pepper powder (I already have whole black pepper)', done: false },
-        { id: 'grocery-rajma', text: 'Rajma', done: false },
         { id: 'grocery-paneer', text: 'Paneer', done: false },
         { id: 'grocery-dalia', text: 'Dalia', done: false },
       ],
