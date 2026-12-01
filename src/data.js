@@ -400,6 +400,7 @@ export default {
       type: 'note',
       title: '🥗 High-protein creamy paneer & vegetable salad',
       nutrition: { calories: 296, protein: 25 },
+      video: 'https://www.instagram.com/reel/DgHJy1IAAO1/',
       steps: true,
       tags: [],
       body: '',
