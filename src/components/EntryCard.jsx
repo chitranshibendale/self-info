@@ -54,14 +54,25 @@ export default function EntryCard({ entry }) {
       {entry.groups?.map((g) => (
         <div key={g.heading}>
           <h4 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-stone-500">{g.heading}</h4>
-          <ul className="space-y-1 text-sm text-stone-700">
-            {g.points.map((pt) => (
-              <li key={pt} className="flex gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-stone-400" />
-                <span>{pt}</span>
-              </li>
-            ))}
-          </ul>
+          {entry.steps ? (
+            <ol className="space-y-2">
+              {g.points.map((pt, i) => (
+                <li key={pt} className="flex items-center gap-3">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-stone-900 text-xs font-bold text-white">{i + 1}</span>
+                  <span className="text-sm font-medium text-stone-800">{pt}</span>
+                </li>
+              ))}
+            </ol>
+          ) : (
+            <ul className="space-y-1 text-sm text-stone-700">
+              {g.points.map((pt) => (
+                <li key={pt} className="flex gap-2">
+                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-stone-400" />
+                  <span>{pt}</span>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       ))}
 
