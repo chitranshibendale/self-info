@@ -21,6 +21,57 @@ const toneFor = (text) => {
   return TONES[h % TONES.length]
 }
 
+// A cell is either plain text, or { text, details: [{ item, qty, protein, kcal }] }.
+const cellText = (v) => (typeof v === 'string' ? v : v?.text || '').trim()
+const cellDetails = (v) => (typeof v === 'object' && v?.details) || []
+
+function Details({ details, className = '' }) {
+  if (!details.length) return null
+  return (
+    <div className={`mt-1 space-y-0.5 text-[11px] font-normal leading-snug ${className}`}>
+      {details.map((d) => (
+        <div key={d.item}>
+          <span className="font-semibold">{d.item}</span>
+          {d.qty != null && <> · Qty {d.qty}</>}
+          {d.protein != null && <> · Protein {d.protein} g</>}
+          {d.kcal != null && <> · {d.kcal} kcal</>}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+// Totals for one day from the detailed cells.
+function dayTotals(slots, day) {
+  let protein = 0
+  let kcal = 0
+  let hasProtein = false
+  let hasKcal = false
+  for (const s of slots)
+    for (const d of cellDetails(s.days?.[day])) {
+      if (d.protein != null) (protein += d.protein), (hasProtein = true)
+      if (d.kcal != null) (kcal += d.kcal), (hasKcal = true)
+    }
+  return { protein: hasProtein ? protein : null, kcal: hasKcal ? kcal : null }
+}
+
+const fmtNum = (n) => new Intl.NumberFormat('en-IN').format(n)
+
+function Achieved({ totals, targets }) {
+  return (
+    <div className="space-y-0.5 text-[11px] leading-snug">
+      <div>
+        <span className="font-semibold">{totals.kcal != null ? fmtNum(totals.kcal) : '—'}</span>
+        {targets?.kcal && <span className="opacity-70"> / {fmtNum(targets.kcal)} kcal</span>}
+      </div>
+      <div>
+        <span className="font-semibold">{totals.protein != null ? `${totals.protein} g` : '—'}</span>
+        {targets?.protein && <span className="opacity-70"> / {targets.protein} g protein</span>}
+      </div>
+    </div>
+  )
+}
+
 export const fmtTime = (hhmm) => {
   if (!hhmm) return ''
   const [h, m] = hhmm.split(':').map(Number)
@@ -55,10 +106,10 @@ export function currentActivity(slots, date = new Date()) {
   const mins = date.getHours() * 60 + date.getMinutes()
   const day = DAYS[(date.getDay() + 6) % 7]
   const slot = slots.find((s) => inSlot(s, mins))
-  return slot ? { slot, text: slot.days?.[day] || '' } : null
+  return slot ? { slot, text: cellText(slot.days?.[day]) } : null
 }
 
-export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free' }) {
+export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free', targets }) {
   const now = useNow()
   const today = todayKey()
   const mins = now.getHours() * 60 + now.getMinutes()
@@ -70,8 +121,8 @@ export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free
   for (const d of DAYS) {
     let top = 0
     for (let i = 0; i < slots.length; i++) {
-      const text = (slots[i].days?.[d] || '').trim()
-      const above = i > 0 ? (slots[i - 1].days?.[d] || '').trim() : null
+      const text = cellText(slots[i].days?.[d])
+      const above = i > 0 ? cellText(slots[i - 1].days?.[d]) : null
       if (i > 0 && text && text === above) {
         span[top][d] += 1
         span[i][d] = 0
@@ -97,7 +148,7 @@ export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free
           </span>
         </div>
       )}
-      <DayView slots={slots} today={today} nowSlotId={nowSlotId} emptyText={emptyText} />
+      <DayView slots={slots} today={today} nowSlotId={nowSlotId} emptyText={emptyText} targets={targets} />
       <div className="hidden overflow-x-auto rounded-xl border border-stone-200 sm:block">
         <table className="w-full min-w-[760px] border-collapse text-sm">
           <thead>
@@ -126,18 +177,20 @@ export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free
                 {DAYS.map((d) => {
                   const rs = span[i][d]
                   if (rs === 0) return null
-                  const text = (slot.days?.[d] || '').trim()
+                  const text = cellText(slot.days?.[d])
+                  const details = cellDetails(slot.days?.[d])
                   const isNow = d === today && slot.id === nowSlotId
                   return (
                     <td key={d} rowSpan={rs} className="border-b border-stone-100 p-1 align-top">
                       {text ? (
                         <div
-                          className={`flex h-full min-h-10 items-center justify-center rounded-lg border px-2 py-1.5 text-center text-xs font-medium leading-tight ${toneFor(text)} ${
+                          className={`flex h-full min-h-10 flex-col items-center justify-center rounded-lg border px-2 py-1.5 text-center text-xs font-medium leading-tight ${toneFor(text)} ${
                             isNow ? 'ring-2 ring-emerald-500 ring-offset-1' : ''
                           } ${d === today ? '' : 'opacity-90'}`}
                           style={rs > 1 ? { minHeight: `${rs * 2.75}rem` } : undefined}
                         >
                           {text}
+                          <Details details={details} className="opacity-80" />
                         </div>
                       ) : (
                         <div className="min-h-10 rounded-lg text-center text-xs text-stone-300">—</div>
@@ -148,6 +201,18 @@ export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free
               </tr>
             ))}
           </tbody>
+          {targets && (
+            <tfoot>
+              <tr className="bg-stone-50">
+                <td className="px-3 py-2 align-top text-xs font-semibold text-stone-800">📊 Achieved</td>
+                {DAYS.map((d) => (
+                  <td key={d} className={`px-2 py-2 text-center align-top ${d === today ? 'text-stone-900' : 'text-stone-600'}`}>
+                    <Achieved totals={dayTotals(slots, d)} targets={targets} />
+                  </td>
+                ))}
+              </tr>
+            </tfoot>
+          )}
         </table>
       </div>
     </div>
@@ -155,16 +220,16 @@ export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free
 }
 
 // Phone layout: pick a day, see that day's schedule as a list.
-function DayView({ slots, today, nowSlotId, emptyText }) {
+function DayView({ slots, today, nowSlotId, emptyText, targets }) {
   const [day, setDay] = useState(today)
   // Join back-to-back slots with the same activity (e.g. Sat 7–10 PM reels).
   const items = []
   for (const s of slots) {
-    const text = (s.days?.[day] || '').trim()
+    const text = cellText(s.days?.[day])
     const prev = items[items.length - 1]
     if (s.label) {
       // Named rows (e.g. meals) always show, even when nothing is planned yet.
-      items.push({ text, label: s.label, ids: [s.id] })
+      items.push({ text, details: cellDetails(s.days?.[day]), label: s.label, ids: [s.id] })
       continue
     }
     if (prev && !prev.label && text && prev.text === text) {
@@ -209,13 +274,22 @@ function DayView({ slots, today, nowSlotId, emptyText }) {
                   it.text ? toneFor(it.text) : 'border-dashed border-stone-200 text-stone-400'
                 } ${isNow ? 'ring-2 ring-emerald-500 ring-offset-1' : ''}`}
               >
-                <span className="flex-1">{it.text || emptyText}</span>
+                <span className="flex-1">
+                  {it.text || emptyText}
+                  <Details details={it.details || []} className="opacity-80" />
+                </span>
                 {isNow && <span className="text-[10px] font-bold uppercase text-emerald-700">● Now</span>}
               </div>
             </li>
           )
         })}
       </ol>
+      {targets && (
+        <div className="mt-2 flex items-center gap-3 rounded-lg bg-stone-50 px-3 py-2.5">
+          <span className="w-20 shrink-0 text-right text-xs font-semibold text-stone-800">📊 Achieved</span>
+          <Achieved totals={dayTotals(slots, day)} targets={targets} />
+        </div>
+      )}
     </div>
   )
 }

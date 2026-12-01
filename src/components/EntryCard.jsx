@@ -20,7 +20,7 @@ export default function EntryCard({ entry }) {
 
       {entry.type === 'money' && <MoneySummary entry={entry} />}
       {entry.type === 'plan' && <PlanSummary entry={entry} />}
-      {entry.type === 'timetable' && <Timetable slots={entry.slots || []} rowHeader={entry.rowHeader} emptyText={entry.emptyText} />}
+      {entry.type === 'timetable' && <Timetable slots={entry.slots || []} rowHeader={entry.rowHeader} emptyText={entry.emptyText} targets={entry.targets} />}
       {entry.type === 'timetable' && entry.selfCare?.length > 0 && <SelfCare items={entry.selfCare} />}
       {entry.type === 'checklist' && <Checklist items={entry.items || []} />}
       {entry.type === 'care' && <CareTracker items={entry.items || []} />}
