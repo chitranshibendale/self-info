@@ -467,20 +467,19 @@ export default {
           id: 'meal-breakfast',
           label: '🍳 Breakfast',
           days: {
-            Mon: 'Oats + 1 amla + 1 fruit',
-            Tue: 'Vegetable upma + 1 amla + 1 fruit',
+            Mon: 'Oats + 1 fruit',
+            Tue: 'Vegetable upma + 1 fruit',
             Wed: {
               // ref links the item to its recipe card on the Food page.
               details: [
                 { item: 'High-protein oats, banana & dry fruit smoothie', qty: 1, protein: 35, kcal: 640, ref: 'food-oats-smoothie' },
                 { item: 'Boiled eggs', qty: 2, protein: 12, kcal: 140, ref: 'food-boiled-eggs' }, // 6 g protein per egg
-                { item: 'Amla', qty: 1 },
                 { item: 'Fruit', qty: 1 },
               ],
             },
-            Thu: 'Vegetable poha + 1 amla + 1 fruit',
-            Fri: 'Vegetable omelette + 1 amla + 1 fruit',
-            Sat: 'Oats + 1 amla + 1 fruit',
+            Thu: 'Vegetable poha + 1 fruit',
+            Fri: 'Vegetable omelette + 1 fruit',
+            Sat: 'Oats + 1 fruit',
           },
         },
         {
