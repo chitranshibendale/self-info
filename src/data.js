@@ -470,8 +470,10 @@ export default {
             Mon: 'Oats + 1 amla + 1 fruit',
             Tue: 'Vegetable upma + 1 amla + 1 fruit',
             Wed: {
+              // ref links the item to its recipe card on the Food page.
               details: [
-                { item: 'Boiled eggs', qty: 2, protein: 12 }, // 6 g protein per egg
+                { item: 'High-protein oats, banana & dry fruit smoothie', qty: 1, protein: 35, kcal: 640, ref: 'food-oats-smoothie' },
+                { item: 'Boiled eggs', qty: 2, protein: 12, ref: 'food-boiled-eggs' }, // 6 g protein per egg
                 { item: 'Amla', qty: 1 },
                 { item: 'Fruit', qty: 1 },
               ],
@@ -680,6 +682,7 @@ export default {
       group: 'breakfast',
       type: 'note',
       title: '🥚 Boiled eggs',
+      nutrition: { protein: 12 },
       tags: [],
       body: '2 boiled eggs',
     },
