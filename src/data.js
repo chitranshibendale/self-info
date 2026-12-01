@@ -533,6 +533,30 @@ export default {
     },
 
     {
+      id: 'food-broccoli-chicken-soup',
+      sectionId: FOOD,
+      group: 'breakfast',
+      type: 'note',
+      title: '🥦 Broccoli chicken soup',
+      steps: true,
+      tags: [],
+      body: [
+        'Boil 100 g of broccoli and 100 g of boneless, skinless chicken breast together in a pan of water for about 15 minutes, until the chicken is fully cooked (74°C inside)',
+        'Take the chicken and broccoli out of the pan and keep the chicken stock aside',
+        'Blend the boiled broccoli with a little water into a smooth mixture',
+        'Shred the boiled chicken into small pieces',
+        'Heat 1 teaspoon of mustard oil in a pan',
+        'Add finely chopped green chillies and garlic and sauté for a few seconds',
+        'Add the blended broccoli with salt and black pepper',
+        'Mix well and cook for 2 minutes',
+        'Pour in the chicken stock and stir until combined',
+        'When the soup starts boiling, add the shredded chicken and mix',
+        'Cook for 2–3 more minutes until the soup is nice and thick',
+        'Serve hot. Protein-packed broccoli chicken soup is ready! 🎉',
+      ].join('\n'),
+    },
+
+    {
       id: 'food-omelette',
       sectionId: FOOD,
       group: 'breakfast',
