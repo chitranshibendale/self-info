@@ -27,6 +27,15 @@ const cellDetails = (v) => (typeof v === 'object' && v?.details) || []
 // Text used for colour and for joining equal cells; falls back to the item names.
 const cellKey = (v) => cellText(v) || cellDetails(v).map((d) => d.item).join(' + ')
 
+// Scroll to a recipe card on the same page and flash it briefly.
+function openCard(id) {
+  const el = document.getElementById(`entry-${id}`)
+  if (!el) return
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  el.classList.add('ring-4', 'ring-amber-400')
+  setTimeout(() => el.classList.remove('ring-4', 'ring-amber-400'), 1800)
+}
+
 function Details({ details, className = '' }) {
   if (!details.length) return null
   return (
@@ -41,7 +50,21 @@ function Details({ details, className = '' }) {
           <li key={d.item} className="flex gap-1.5">
             <span className="opacity-60">•</span>
             <span>
-              {d.item}
+              {d.ref ? (
+                <a
+                  href={`#entry-${d.ref}`}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    openCard(d.ref)
+                  }}
+                  className="font-semibold underline decoration-dotted underline-offset-2 hover:decoration-solid"
+                  title="Open the recipe"
+                >
+                  {d.item} ↗
+                </a>
+              ) : (
+                d.item
+              )}
               {extra.length > 0 && <span className="opacity-75"> ({extra.join(', ')})</span>}
             </span>
           </li>
