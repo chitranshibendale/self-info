@@ -381,20 +381,6 @@ export default {
     },
 
     {
-      id: 'food-millet',
-      sectionId: FOOD,
-      type: 'note',
-      title: '🥗 Food rules',
-      wide: true,
-      banner: 'No sweets · No fast food',
-      tags: [],
-      body: [
-        'Eat millet rotis',
-        'Instead of protein powder, have one Akshayakalpa high-protein milk (just 250 ml, 25 g protein)',
-      ].join('\n'),
-    },
-
-    {
       id: 'food-paneer-veg-salad',
       sectionId: FOOD,
       group: 'dinner',
@@ -697,7 +683,6 @@ export default {
       tags: [],
       body: '2 boiled eggs',
     },
-
 
     {
       id: 'body-profile',
