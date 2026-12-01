@@ -538,6 +538,7 @@ export default {
       group: 'breakfast',
       type: 'note',
       title: '🥦 Broccoli chicken soup',
+      nutrition: { calories: 300, protein: 30 },
       steps: true,
       tags: [],
       body: [
