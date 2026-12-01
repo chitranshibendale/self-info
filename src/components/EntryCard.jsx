@@ -27,6 +27,17 @@ export default function EntryCard({ entry }) {
       {entry.type === 'body' && <BodyProfile profile={entry.profile} />}
       {entry.type === 'dates' && <DateLog dates={entry.dates || []} />}
 
+      {entry.nutrition && (
+        <div className="flex flex-wrap gap-2">
+          {entry.nutrition.calories && (
+            <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">🔥 {entry.nutrition.calories} kcal</span>
+          )}
+          {entry.nutrition.protein && (
+            <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-semibold text-emerald-800">💪 {entry.nutrition.protein} g protein</span>
+          )}
+        </div>
+      )}
+
       {entry.banner && (
         <div className="rounded-xl bg-gradient-to-r from-rose-600 to-orange-500 px-4 py-3 text-center text-lg font-black uppercase tracking-wide text-white shadow-sm sm:text-xl">
           {entry.banner}
