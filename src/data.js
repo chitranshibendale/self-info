@@ -26,6 +26,7 @@ export default {
       groups: [
         { id: 'breakfast', name: 'Breakfast', emoji: '🍳' },
         { id: 'lunch', name: 'Lunch', emoji: '🍱' },
+        { id: 'evening-snack', name: 'Evening snack', emoji: '🥛' },
         { id: 'dinner', name: 'Dinner', emoji: '🍲' },
       ],
     },
@@ -476,6 +477,11 @@ export default {
             Fri: '2 chapati + matar sabji + curd',
             Sat: '2 chapati + broccoli + curd',
           },
+        },
+        {
+          id: 'meal-evening-snack',
+          label: '🥛 Evening snack',
+          days: { Mon: 'Milk', Tue: 'Milk', Wed: 'Milk', Thu: 'Milk', Fri: 'Milk', Sat: 'Milk', Sun: 'Milk' },
         },
         {
           id: 'meal-dinner',
