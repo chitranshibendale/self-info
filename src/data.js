@@ -640,6 +640,37 @@ export default {
     },
 
     {
+      id: 'food-oats-smoothie',
+      sectionId: FOOD,
+      group: 'breakfast',
+      type: 'note',
+      title: '🥤 High-protein oats, banana & dry fruit smoothie',
+      nutrition: { calories: 640, protein: 35 },
+      factsTitle: 'Key ingredients',
+      facts: [
+        { label: 'Yoga Bar rolled oats (30 g)', value: '116 kcal' },
+        { label: 'The Whole Truth protein powder (35 g)', value: '139 kcal' },
+        { label: 'Whole smoothie', value: '640 kcal · 35 g protein' },
+      ],
+      steps: true,
+      tags: [],
+      body: [
+        'Soak 1 scoop of oats in water for 20–30 minutes, or overnight in the fridge',
+        'Add the soaked oats to a blender jar',
+        'Add 1 scoop of The Whole Truth protein powder',
+        'Add 5 almonds',
+        'Add 5 seedless dates',
+        'Add 1 tablespoon of pumpkin seeds',
+        'Add 1 tablespoon of sunflower seeds',
+        'Add 1 peeled banana',
+        'Add 2 dried anjeer (figs)',
+        'Add water for the consistency you like',
+        'Blend until smooth and creamy',
+        'Pour into a glass and enjoy your high-protein smoothie! 🎉',
+      ].join('\n'),
+    },
+
+    {
       id: 'food-omelette',
       sectionId: FOOD,
       group: 'breakfast',
