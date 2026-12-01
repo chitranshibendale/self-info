@@ -12,7 +12,7 @@ function bmiCategory(bmi) {
 }
 
 export default function BodyProfile({ profile }) {
-  const { weightKg, heightFt, heightIn, age, sex, activity } = profile
+  const { weightKg, heightFt, heightIn, age, sex, activity, targetKcal } = profile
   const heightCm = (heightFt * 12 + heightIn) * 2.54
   const bmi = weightKg / (heightCm / 100) ** 2
   const bmr = 10 * weightKg + 6.25 * heightCm - 5 * age + (sex === 'female' ? -161 : 5)
@@ -28,6 +28,16 @@ export default function BodyProfile({ profile }) {
 
   return (
     <div className="space-y-4">
+      {targetKcal && (
+        <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 px-4 py-3 text-white shadow-sm">
+          <div>
+            <div className="text-xs font-semibold uppercase tracking-wide text-amber-100">My daily calorie target</div>
+            <div className="text-2xl font-black">{fmt(targetKcal)} kcal/day</div>
+          </div>
+          <div className="text-sm font-medium text-amber-50">≈ {fmt(daily - targetKcal)} kcal below maintenance</div>
+        </div>
+      )}
+
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {basics.map((b) => (
           <div key={b.label} className="rounded-xl bg-stone-50 px-3 py-3">
