@@ -38,6 +38,17 @@ export default function EntryCard({ entry }) {
         </div>
       )}
 
+      {entry.video && (
+        <a
+          href={entry.video}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex w-fit items-center gap-2 rounded-lg bg-gradient-to-r from-fuchsia-600 via-rose-500 to-amber-500 px-3 py-2 text-sm font-semibold text-white shadow-sm hover:opacity-90"
+        >
+          ▶ Watch the recipe video
+        </a>
+      )}
+
       {entry.banner && (
         <div className="rounded-xl bg-gradient-to-r from-rose-600 to-orange-500 px-4 py-3 text-center text-lg font-black uppercase tracking-wide text-white shadow-sm sm:text-xl">
           {entry.banner}
