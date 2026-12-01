@@ -1,5 +1,4 @@
 // Body profile with numbers worked out from weight, height, age and sex.
-// BMR uses the Mifflin-St Jeor formula.
 
 const round = (n) => Math.round(n)
 const fmt = (n) => new Intl.NumberFormat('en-IN').format(round(n))
@@ -15,7 +14,6 @@ export default function BodyProfile({ profile }) {
   const { weightKg, heightFt, heightIn, age, sex, targetKcal } = profile
   const heightCm = (heightFt * 12 + heightIn) * 2.54
   const bmi = weightKg / (heightCm / 100) ** 2
-  const bmr = 10 * weightKg + 6.25 * heightCm - 5 * age + (sex === 'female' ? -161 : 5)
   const cat = bmiCategory(bmi)
 
   const basics = [
@@ -46,17 +44,13 @@ export default function BodyProfile({ profile }) {
         ))}
       </div>
 
-      <div className="grid gap-2 sm:grid-cols-2">
+      <div className="grid gap-2">
         <div className="rounded-xl border border-stone-200 px-3 py-3">
           <div className="text-[11px] font-medium uppercase tracking-wide text-stone-500">BMI</div>
           <div className="flex items-center gap-2">
             <span className="text-xl font-bold text-stone-900">{bmi.toFixed(1)}</span>
             <span className={`rounded-full px-2 py-0.5 text-xs font-semibold ${cat.cls}`}>{cat.label}</span>
           </div>
-        </div>
-        <div className="rounded-xl border border-stone-200 px-3 py-3">
-          <div className="text-[11px] font-medium uppercase tracking-wide text-stone-500">Calories at rest (BMR)</div>
-          <div className="text-xl font-bold text-stone-900">{fmt(bmr)} kcal/day</div>
         </div>
       </div>
     </div>
