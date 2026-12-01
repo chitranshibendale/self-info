@@ -12,6 +12,8 @@ const TODO = 'sec-todo'
 const FOOD = 'sec-food'
 const CALORIES = 'sec-calories'
 
+const SALAD = { item: 'Creamy paneer & vegetable salad', ref: 'food-paneer-veg-salad' }
+
 const weekdays = (text) => ({ Mon: text, Tue: text, Wed: text, Thu: text, Fri: text })
 
 export default {
@@ -585,18 +587,20 @@ export default {
         {
           id: 'meal-dinner',
           label: '🍲 Dinner',
+          // Every dinner has the salad, linked to its recipe card.
           days: {
-            Mon: 'Moong dal khichdi + salad',
-            Tue: '2 chapati + methi (fenugreek) + salad',
+            Mon: { details: [{ item: 'Moong dal khichdi' }, SALAD] },
+            Tue: { details: [{ item: '2 chapati + methi (fenugreek)' }, SALAD] },
             Wed: {
               details: [
                 { item: 'Tomato, beetroot & paneer soup', qty: 1, protein: 15, kcal: 258, ref: 'food-tomato-beetroot-paneer-soup' },
-                { item: 'Salad' },
+                SALAD,
               ],
             },
-            Thu: 'Vegetable dalia + salad',
-            Fri: 'Rajma + salad',
-            Sat: 'Chicken or soybean + salad',
+            Thu: { details: [{ item: 'Vegetable dalia' }, SALAD] },
+            Fri: { details: [{ item: 'Rajma' }, SALAD] },
+            Sat: { details: [{ item: 'Chicken or soybean' }, SALAD] },
+            Sun: { details: [SALAD] },
           },
         },
       ],
