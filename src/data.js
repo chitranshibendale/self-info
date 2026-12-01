@@ -468,7 +468,7 @@ export default {
       sectionId: FOOD,
       type: 'timetable',
       title: '🍽️ Weekly Meal Plan (Target: 1,800 kcal/day)',
-      targets: { kcal: 1800, protein: 80 },
+      targets: { kcal: 1800, protein: [80, 100] },
       rowHeader: 'Meal',
       emptyText: 'Not planned yet',
       tags: [],

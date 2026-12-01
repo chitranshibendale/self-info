@@ -102,6 +102,14 @@ function dayTotals(slots, day) {
 }
 
 
+// Protein target can be a number (80) or a range ([80, 100]).
+const proteinTarget = (t) => (Array.isArray(t) ? `${t[0]}–${t[1]}` : t)
+const proteinTone = (value, t) => {
+  if (value == null || t == null) return ''
+  const [min, max] = Array.isArray(t) ? t : [t, Infinity]
+  return value >= min && value <= max ? 'text-emerald-600' : ''
+}
+
 function Achieved({ totals, targets }) {
   return (
     <div className="space-y-0.5 text-[11px] leading-snug">
@@ -110,8 +118,10 @@ function Achieved({ totals, targets }) {
         {targets?.kcal && <span className="opacity-70"> / {fmtNum(targets.kcal)} kcal</span>}
       </div>
       <div>
-        <span className="font-semibold">{totals.protein != null ? `${totals.protein} g` : '—'}</span>
-        {targets?.protein && <span className="opacity-70"> / {targets.protein} g protein</span>}
+        <span className={`font-semibold ${proteinTone(totals.protein, targets?.protein)}`}>
+          {totals.protein != null ? `${totals.protein} g` : '—'}
+        </span>
+        {targets?.protein && <span className="opacity-70"> / {proteinTarget(targets.protein)} g protein</span>}
       </div>
     </div>
   )
