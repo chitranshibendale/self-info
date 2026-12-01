@@ -1,15 +1,15 @@
-import { useState } from 'react'
 import CardLayout from './components/CardLayout'
 import Motivation from './components/Motivation'
 import data from './data'
+import { slugOf, useSectionRoute } from './router'
 
 // Read-only site: everything shown comes from data.js. Nothing can be added or edited here.
 const { sections, entries } = data
 
 export default function App() {
-  // Opens on the first section in data.js (Routine).
-  const [view, setView] = useState(sections[0]?.id)
-  const current = sections.find((s) => s.id === view)
+  // The URL decides the section: / opens Routine, /food opens Food, and so on.
+  const [current, go] = useSectionRoute(sections)
+  const view = current?.id
   const visible = entries.filter((e) => e.sectionId === view)
 
   const navBtn = (active) =>
@@ -32,9 +32,18 @@ export default function App() {
 
           <nav className="no-scrollbar -mx-1 flex gap-1 overflow-x-auto px-1 pb-1 lg:flex-col lg:overflow-visible">
             {sections.map((s) => (
-              <button key={s.id} className={navBtn(view === s.id)} onClick={() => setView(s.id)}>
+              <a
+                key={s.id}
+                href={s === sections[0] ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + slugOf(s)}
+                className={navBtn(view === s.id)}
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return // allow open in new tab
+                  e.preventDefault()
+                  go(s)
+                }}
+              >
                 {s.emoji} <span className="flex-1">{s.name}</span>
-              </button>
+              </a>
             ))}
           </nav>
         </div>
