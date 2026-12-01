@@ -64,6 +64,20 @@ export default function EntryCard({ entry }) {
         </div>
       )}
 
+      {entry.tables?.map((t) => (
+        <div key={t.title}>
+          <h4 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-stone-500">{t.title}</h4>
+          <dl className="divide-y divide-stone-100 rounded-lg border border-stone-200 text-sm">
+            {t.rows.map(([label, value]) => (
+              <div key={label} className="flex justify-between gap-3 px-3 py-1.5">
+                <dt className="text-stone-700">{label}</dt>
+                <dd className="text-right font-medium text-stone-900">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ))}
+
       {entry.banner && (
         <div className="rounded-xl bg-gradient-to-r from-rose-600 to-orange-500 px-4 py-3 text-center text-lg font-black uppercase tracking-wide text-white shadow-sm sm:text-xl">
           {entry.banner}
