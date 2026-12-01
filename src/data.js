@@ -588,6 +588,7 @@ export default {
       type: 'note',
       title: '🥦 Broccoli chicken soup',
       nutrition: { calories: 300, protein: 30 },
+      video: 'https://www.instagram.com/reel/DgAQgzLhs0U/',
       steps: true,
       tags: [],
       body: [
