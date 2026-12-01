@@ -469,7 +469,8 @@ export default {
       id: 'food-weekly',
       sectionId: FOOD,
       type: 'timetable',
-      title: '🍽️ Weekly Meal Plan',
+      title: '🍽️ Weekly Meal Plan (Target: 1,800 kcal/day)',
+      targets: { kcal: 1800, protein: 80 },
       rowHeader: 'Meal',
       emptyText: 'Not planned yet',
       tags: [],
@@ -482,7 +483,10 @@ export default {
           days: {
             Mon: 'Oats + 1 amla + 1 fruit',
             Tue: 'Vegetable upma + 1 amla + 1 fruit',
-            Wed: 'Boiled eggs + 1 amla + 1 fruit',
+            Wed: {
+              text: 'Boiled eggs + 1 amla + 1 fruit',
+              details: [{ item: 'Boiled eggs', qty: 2, protein: 12 }], // 6 g protein per egg
+            },
             Thu: 'Vegetable poha + 1 amla + 1 fruit',
             Fri: 'Vegetable omelette + 1 amla + 1 fruit',
             Sat: 'Oats + 1 amla + 1 fruit',
