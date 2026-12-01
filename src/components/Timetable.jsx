@@ -21,6 +21,8 @@ const toneFor = (text) => {
   return TONES[h % TONES.length]
 }
 
+const fmtNum = (n) => new Intl.NumberFormat('en-IN').format(n)
+
 // A cell is either plain text, or { text, details: [{ item, qty, protein, kcal }] }.
 const cellText = (v) => (typeof v === 'string' ? v : v?.text || '').trim()
 const cellDetails = (v) => (typeof v === 'object' && v?.details) || []
@@ -74,6 +76,17 @@ function Details({ details, className = '' }) {
   )
 }
 
+// Total for one meal (one cell): shown under its items.
+function MealTotal({ details, className = '' }) {
+  const withProtein = details.filter((d) => d.protein != null)
+  const withKcal = details.filter((d) => d.kcal != null)
+  if (!withProtein.length && !withKcal.length) return null
+  const protein = Math.round(withProtein.reduce((n, d) => n + d.protein, 0) * 10) / 10
+  const kcal = withKcal.reduce((n, d) => n + d.kcal, 0)
+  const parts = [withProtein.length && `${protein} g protein`, withKcal.length && `${fmtNum(kcal)} kcal`].filter(Boolean)
+  return <div className={`mt-1.5 border-t border-current/20 pt-1 text-left font-semibold ${className}`}>Total: {parts.join(' · ')}</div>
+}
+
 // Totals for one day from the detailed cells.
 function dayTotals(slots, day) {
   let protein = 0
@@ -85,10 +98,9 @@ function dayTotals(slots, day) {
       if (d.protein != null) (protein += d.protein), (hasProtein = true)
       if (d.kcal != null) (kcal += d.kcal), (hasKcal = true)
     }
-  return { protein: hasProtein ? protein : null, kcal: hasKcal ? kcal : null }
+  return { protein: hasProtein ? Math.round(protein * 10) / 10 : null, kcal: hasKcal ? kcal : null }
 }
 
-const fmtNum = (n) => new Intl.NumberFormat('en-IN').format(n)
 
 function Achieved({ totals, targets }) {
   return (
@@ -225,6 +237,7 @@ export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free
                         >
                           {label}
                           <Details details={details} className={label ? 'mt-1 text-[11px] font-normal' : 'w-full'} />
+                          <MealTotal details={details} className="w-full text-[11px]" />
                         </div>
                       ) : (
                         <div className="min-h-10 rounded-lg text-center text-xs text-stone-300">—</div>
@@ -311,6 +324,7 @@ function DayView({ slots, today, nowSlotId, emptyText, targets }) {
                 <span className="flex-1">
                   {it.details?.length ? it.title : it.text || emptyText}
                   <Details details={it.details || []} className={it.title ? 'mt-1 text-xs font-normal' : ''} />
+                  <MealTotal details={it.details || []} className="text-xs" />
                 </span>
                 {isNow && <span className="text-[10px] font-bold uppercase text-emerald-700">● Now</span>}
               </div>
