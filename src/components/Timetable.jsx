@@ -24,20 +24,30 @@ const toneFor = (text) => {
 // A cell is either plain text, or { text, details: [{ item, qty, protein, kcal }] }.
 const cellText = (v) => (typeof v === 'string' ? v : v?.text || '').trim()
 const cellDetails = (v) => (typeof v === 'object' && v?.details) || []
+// Text used for colour and for joining equal cells; falls back to the item names.
+const cellKey = (v) => cellText(v) || cellDetails(v).map((d) => d.item).join(' + ')
 
 function Details({ details, className = '' }) {
   if (!details.length) return null
   return (
-    <div className={`mt-1 space-y-0.5 text-[11px] font-normal leading-snug ${className}`}>
-      {details.map((d) => (
-        <div key={d.item}>
-          <span className="font-semibold">{d.item}</span>
-          {d.qty != null && <> · Qty {d.qty}</>}
-          {d.protein != null && <> · Protein {d.protein} g</>}
-          {d.kcal != null && <> · {d.kcal} kcal</>}
-        </div>
-      ))}
-    </div>
+    <ul className={`space-y-0.5 text-left leading-snug ${className}`}>
+      {details.map((d) => {
+        const extra = [
+          d.qty != null && `Qty ${d.qty}`,
+          d.protein != null && `Protein ${d.protein} g`,
+          d.kcal != null && `${d.kcal} kcal`,
+        ].filter(Boolean)
+        return (
+          <li key={d.item} className="flex gap-1.5">
+            <span className="opacity-60">•</span>
+            <span>
+              {d.item}
+              {extra.length > 0 && <span className="opacity-75"> ({extra.join(', ')})</span>}
+            </span>
+          </li>
+        )
+      })}
+    </ul>
   )
 }
 
@@ -121,8 +131,8 @@ export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free
   for (const d of DAYS) {
     let top = 0
     for (let i = 0; i < slots.length; i++) {
-      const text = cellText(slots[i].days?.[d])
-      const above = i > 0 ? cellText(slots[i - 1].days?.[d]) : null
+      const text = cellKey(slots[i].days?.[d])
+      const above = i > 0 ? cellKey(slots[i - 1].days?.[d]) : null
       if (i > 0 && text && text === above) {
         span[top][d] += 1
         span[i][d] = 0
@@ -177,8 +187,9 @@ export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free
                 {DAYS.map((d) => {
                   const rs = span[i][d]
                   if (rs === 0) return null
-                  const text = cellText(slot.days?.[d])
+                  const label = cellText(slot.days?.[d])
                   const details = cellDetails(slot.days?.[d])
+                  const text = cellKey(slot.days?.[d])
                   const isNow = d === today && slot.id === nowSlotId
                   return (
                     <td key={d} rowSpan={rs} className="border-b border-stone-100 p-1 align-top">
@@ -189,8 +200,8 @@ export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free
                           } ${d === today ? '' : 'opacity-90'}`}
                           style={rs > 1 ? { minHeight: `${rs * 2.75}rem` } : undefined}
                         >
-                          {text}
-                          <Details details={details} className="opacity-80" />
+                          {label}
+                          <Details details={details} className={label ? 'mt-1 text-[11px] font-normal' : 'w-full'} />
                         </div>
                       ) : (
                         <div className="min-h-10 rounded-lg text-center text-xs text-stone-300">—</div>
@@ -225,11 +236,11 @@ function DayView({ slots, today, nowSlotId, emptyText, targets }) {
   // Join back-to-back slots with the same activity (e.g. Sat 7–10 PM reels).
   const items = []
   for (const s of slots) {
-    const text = cellText(s.days?.[day])
+    const text = cellKey(s.days?.[day])
     const prev = items[items.length - 1]
     if (s.label) {
       // Named rows (e.g. meals) always show, even when nothing is planned yet.
-      items.push({ text, details: cellDetails(s.days?.[day]), label: s.label, ids: [s.id] })
+      items.push({ text, title: cellText(s.days?.[day]), details: cellDetails(s.days?.[day]), label: s.label, ids: [s.id] })
       continue
     }
     if (prev && !prev.label && text && prev.text === text) {
@@ -275,8 +286,8 @@ function DayView({ slots, today, nowSlotId, emptyText, targets }) {
                 } ${isNow ? 'ring-2 ring-emerald-500 ring-offset-1' : ''}`}
               >
                 <span className="flex-1">
-                  {it.text || emptyText}
-                  <Details details={it.details || []} className="opacity-80" />
+                  {it.details?.length ? it.title : it.text || emptyText}
+                  <Details details={it.details || []} className={it.title ? 'mt-1 text-xs font-normal' : ''} />
                 </span>
                 {isNow && <span className="text-[10px] font-bold uppercase text-emerald-700">● Now</span>}
               </div>
