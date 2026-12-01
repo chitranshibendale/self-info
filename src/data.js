@@ -572,7 +572,7 @@ export default {
         heightIn: 6,
         age: 25,
         sex: 'female',
-        targetKcal: 1500,
+        targetKcal: 1800,
       },
     },
   ],
