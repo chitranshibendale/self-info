@@ -10,6 +10,7 @@ const TRACKING = 'sec-tracking'
 const MONEY = 'sec-money'
 const TODO = 'sec-todo'
 const FOOD = 'sec-food'
+const CALORIES = 'sec-calories'
 
 const weekdays = (text) => ({ Mon: text, Tue: text, Wed: text, Thu: text, Fri: text })
 
@@ -28,6 +29,7 @@ export default {
         { id: 'dinner', name: 'Dinner', emoji: '🍲' },
       ],
     },
+    { id: CALORIES, name: 'Calorie Tracker', emoji: '🔥', color: 'amber' },
     { id: TODO, name: 'To-Do', emoji: '📝', color: 'amber' },
     { id: SELFCARE, name: 'Self-care', emoji: '💅', color: 'violet' },
     { id: TRACKING, name: 'Tracking', emoji: '📅', color: 'sky' },
@@ -555,5 +557,23 @@ export default {
       body: '2 boiled eggs',
     },
 
+
+    {
+      id: 'body-profile',
+      sectionId: CALORIES,
+      type: 'body',
+      title: '🧍‍♀️ My body profile',
+      tags: [],
+      body: '',
+      // Update weight here when it changes; BMI and calories recalculate.
+      profile: {
+        weightKg: 57,
+        heightFt: 5,
+        heightIn: 6,
+        age: 25,
+        sex: 'female',
+        activity: { factor: 1.55, label: 'Active: gym 4 days + running 2 days a week' },
+      },
+    },
   ],
 }
