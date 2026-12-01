@@ -484,8 +484,11 @@ export default {
             Mon: 'Oats + 1 amla + 1 fruit',
             Tue: 'Vegetable upma + 1 amla + 1 fruit',
             Wed: {
-              text: 'Boiled eggs + 1 amla + 1 fruit',
-              details: [{ item: 'Boiled eggs', qty: 2, protein: 12 }], // 6 g protein per egg
+              details: [
+                { item: 'Boiled eggs', qty: 2, protein: 12 }, // 6 g protein per egg
+                { item: 'Amla', qty: 1 },
+                { item: 'Fruit', qty: 1 },
+              ],
             },
             Thu: 'Vegetable poha + 1 amla + 1 fruit',
             Fri: 'Vegetable omelette + 1 amla + 1 fruit',
