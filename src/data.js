@@ -498,7 +498,12 @@ export default {
         {
           id: 'meal-evening-snack',
           label: '🥛 Evening snack',
-          days: Object.fromEntries(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => [d, 'Milk (25 g protein)'])),
+          days: Object.fromEntries(
+            ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => [
+              d,
+              { details: [{ item: 'Milk', qty: 1, protein: 25, ref: 'food-milk' }] },
+            ]),
+          ),
         },
         {
           id: 'meal-dinner',
