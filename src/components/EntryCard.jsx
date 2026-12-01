@@ -49,6 +49,20 @@ export default function EntryCard({ entry }) {
         </a>
       )}
 
+      {entry.facts && (
+        <div>
+          {entry.factsTitle && <h4 className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-stone-500">{entry.factsTitle}</h4>}
+          <dl className="divide-y divide-stone-100 rounded-lg border border-stone-200 text-sm">
+            {entry.facts.map((f) => (
+              <div key={f.label} className={`flex justify-between gap-3 px-3 py-1.5 ${f.sub ? 'pl-6 text-stone-500' : ''}`}>
+                <dt className={f.sub ? '' : 'text-stone-700'}>{f.label}</dt>
+                <dd className="font-medium tabular-nums text-stone-900">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+
       {entry.banner && (
         <div className="rounded-xl bg-gradient-to-r from-rose-600 to-orange-500 px-4 py-3 text-center text-lg font-black uppercase tracking-wide text-white shadow-sm sm:text-xl">
           {entry.banner}
