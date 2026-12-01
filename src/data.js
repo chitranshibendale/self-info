@@ -394,6 +394,54 @@ export default {
     },
 
     {
+      id: 'food-paneer-veg-salad',
+      sectionId: FOOD,
+      group: 'dinner',
+      type: 'note',
+      title: '🥗 High-protein creamy paneer & vegetable salad',
+      nutrition: { calories: 296, protein: 25 },
+      steps: true,
+      tags: [],
+      body: '',
+      groups: [
+        {
+          heading: 'Prepare the salad',
+          points: [
+            'Take 1 cup of chopped green beans',
+            'Add 1 cup each of chopped green, red and yellow capsicum',
+            'Add 1 cup of chopped carrots',
+            'Add 1 cup of chopped broccoli',
+            'Add 1 cup of sweet corn',
+            'Add 1 cup of chopped paneer',
+            'Steam everything until the vegetables are tender but still slightly crunchy',
+          ],
+        },
+        {
+          heading: 'Prepare the creamy dressing',
+          points: [
+            'Put 1 cup of hung curd in a blender jar',
+            'Add 2 garlic cloves',
+            'Add 1 green chilli',
+            'Add ½ cup of cashews',
+            'Add a handful of coriander leaves',
+            'Add 1 teaspoon of salt',
+            'Add ½ teaspoon of black pepper powder',
+            'Squeeze in half a lemon',
+            'Blend into a smooth, creamy dressing',
+          ],
+        },
+        {
+          heading: 'Finish the salad',
+          points: [
+            'Season the steamed vegetables and paneer with salt and black pepper',
+            'Pour the creamy dressing over the salad',
+            'Mix well and serve. Enjoy! 🎉',
+          ],
+        },
+      ],
+    },
+
+    {
       id: 'food-weekly',
       sectionId: FOOD,
       type: 'timetable',
