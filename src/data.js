@@ -467,19 +467,20 @@ export default {
           id: 'meal-breakfast',
           label: '🍳 Breakfast',
           days: {
-            Mon: 'Oats + 1 fruit',
-            Tue: 'Vegetable upma + 1 fruit',
+            Mon: 'Oats + 1 guava',
+            Tue: 'Vegetable upma + 1 guava',
             Wed: {
               // ref links the item to its recipe card on the Food page.
               details: [
                 { item: 'High-protein oats, banana & dry fruit smoothie', qty: 1, protein: 35, kcal: 640, ref: 'food-oats-smoothie' },
                 { item: 'Boiled eggs', qty: 2, protein: 12, kcal: 140, ref: 'food-boiled-eggs' }, // 6 g protein per egg
-                { item: 'Fruit', qty: 1 },
+                { item: 'Guava', qty: 1, protein: 2.6, kcal: 70, ref: 'food-guava' },
               ],
             },
-            Thu: 'Vegetable poha + 1 fruit',
-            Fri: 'Vegetable omelette + 1 fruit',
-            Sat: 'Oats + 1 fruit',
+            Thu: 'Vegetable poha + 1 guava',
+            Fri: 'Vegetable omelette + 1 guava',
+            Sat: 'Oats + 1 guava',
+            Sun: '1 guava',
           },
         },
         {
@@ -658,6 +659,17 @@ export default {
         'Blend until smooth and creamy',
         'Pour into a glass and enjoy your high-protein smoothie! 🎉',
       ].join('\n'),
+    },
+
+    {
+      id: 'food-guava',
+      sectionId: FOOD,
+      group: 'breakfast',
+      type: 'note',
+      title: '🍐 Guava',
+      nutrition: { calories: 70, protein: 2.6 },
+      tags: [],
+      body: '1 guava every day with breakfast\nRich in vitamin C',
     },
 
     {
