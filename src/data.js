@@ -487,12 +487,12 @@ export default {
           id: 'meal-lunch',
           label: '🍱 Lunch',
           days: {
-            Mon: '2 chapati + beans sabji + curd',
-            Tue: 'Brown rice + rajma + curd',
-            Wed: '2 chapati + bhindi + curd',
-            Thu: '2 chapati + palak (spinach) + curd',
-            Fri: '2 chapati + matar sabji + curd',
-            Sat: '2 chapati + broccoli + curd',
+            Mon: '2 chapati + beans sabji',
+            Tue: 'Brown rice + rajma',
+            Wed: '2 chapati + bhindi',
+            Thu: '2 chapati + palak (spinach)',
+            Fri: '2 chapati + matar sabji',
+            Sat: '2 chapati + broccoli',
           },
         },
         {
@@ -510,7 +510,7 @@ export default {
           label: '🍲 Dinner',
           days: {
             Mon: 'Moong dal khichdi + salad',
-            Tue: '2 chapati + methi (fenugreek) + curd + salad',
+            Tue: '2 chapati + methi (fenugreek) + salad',
             Wed: 'Carrot-tomato soup with paneer + salad',
             Thu: 'Vegetable dalia + salad',
             Fri: 'Rajma + salad',
