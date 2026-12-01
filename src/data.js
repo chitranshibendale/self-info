@@ -572,7 +572,6 @@ export default {
         heightIn: 6,
         age: 25,
         sex: 'female',
-        activity: { factor: 1.55, label: 'Active: gym 4 days + running 2 days a week' },
         targetKcal: 1400,
       },
     },
