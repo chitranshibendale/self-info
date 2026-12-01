@@ -446,9 +446,10 @@ export default {
       group: 'evening-snack',
       type: 'note',
       title: '🥛 Akshayakalpa high-protein milk',
-      nutrition: { protein: 25 },
+      nutrition: { calories: 160, protein: 25 },
       factsTitle: 'Nutrition facts (250 ml)',
       facts: [
+        { label: 'Calories', value: '160 kcal' },
         { label: 'Protein', value: '25 g' },
         { label: 'Carbohydrate', value: '14 g' },
         { label: 'Total sugar', value: '14 g', sub: true },
@@ -517,7 +518,7 @@ export default {
           days: Object.fromEntries(
             ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => [
               d,
-              { details: [{ item: 'Milk', qty: 1, protein: 25, ref: 'food-milk' }] },
+              { details: [{ item: 'Milk', qty: 1, protein: 25, kcal: 160, ref: 'food-milk' }] },
             ]),
           ),
         },
