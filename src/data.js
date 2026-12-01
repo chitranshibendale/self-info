@@ -381,6 +381,17 @@ export default {
     },
 
     {
+      id: 'food-chapati',
+      sectionId: FOOD,
+      group: 'lunch',
+      type: 'note',
+      title: '🫓 2 chapati',
+      nutrition: { calories: 204, protein: 7 },
+      tags: [],
+      body: '2 chapati with lunch',
+    },
+
+    {
       id: 'food-paneer-veg-salad',
       sectionId: FOOD,
       group: 'dinner',
@@ -489,7 +500,12 @@ export default {
           days: {
             Mon: '2 chapati + beans sabji',
             Tue: 'Brown rice + rajma',
-            Wed: '2 chapati + bhindi',
+            Wed: {
+              details: [
+                { item: 'Chapati', qty: 2, protein: 7, kcal: 204, ref: 'food-chapati' },
+                { item: 'Bhindi', qty: '250 g', protein: 4.8, kcal: 83 },
+              ],
+            },
             Thu: '2 chapati + palak (spinach)',
             Fri: '2 chapati + matar sabji',
             Sat: '2 chapati + broccoli',
