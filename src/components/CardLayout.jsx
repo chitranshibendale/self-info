@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import EntryCard from './EntryCard'
 
 // Cards that need the full width (big tables and trackers).
-const FULL_WIDTH_TYPES = new Set(['timetable', 'money', 'care'])
+const FULL_WIDTH_TYPES = new Set(['timetable', 'money', 'care', 'body'])
 const isFullWidth = (e) => FULL_WIDTH_TYPES.has(e.type) || e.wide
 
 // 1 column on phones, 2 on tablets, 3 on laptops (same breakpoints as before).

@@ -1,4 +1,5 @@
 import Timetable from './Timetable'
+import BodyProfile from './BodyProfile'
 import { CareTracker, DateLog } from './Trackers'
 import { DAYS, todayKey, PLAN_STATUS, formatINR, moneyRemaining, moneyTotal } from '../utils'
 import { fmtDate } from './Trackers'
@@ -23,6 +24,7 @@ export default function EntryCard({ entry }) {
       {entry.type === 'timetable' && entry.selfCare?.length > 0 && <SelfCare items={entry.selfCare} />}
       {entry.type === 'checklist' && <Checklist items={entry.items || []} />}
       {entry.type === 'care' && <CareTracker items={entry.items || []} />}
+      {entry.type === 'body' && <BodyProfile profile={entry.profile} />}
       {entry.type === 'dates' && <DateLog dates={entry.dates || []} />}
 
       {entry.banner && (
