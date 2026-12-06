@@ -353,6 +353,7 @@ export default {
         { from: '2026-07-05' },
         { from: '2026-09-01' },
         { from: '2026-10-26', to: '2026-11-20', reminder: { date: '2026-12-15', text: 'Doctor visit' } },
+        { from: '2026-12-04' },
       ],
     },
 
