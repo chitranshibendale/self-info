@@ -215,8 +215,6 @@ export default {
       items: [
         { id: 'todo-airtel', text: 'Convert Airtel SIM from postpaid to prepaid', done: false },
         { id: 'todo-screenguard', text: 'Apply iPhone screen guard', done: false },
-        { id: 'todo-work-contribution', text: 'Fill work contribution (Amazon)', done: false },
-        { id: 'todo-cashback', text: 'Check cashback from Amazon and Nykaa', done: false },
         { id: 'todo-laptop', text: 'Return the extra office laptop (Amazon)', done: false },
       ],
     },
