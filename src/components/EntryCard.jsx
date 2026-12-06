@@ -253,6 +253,7 @@ function PlanSummary({ entry }) {
 function Checklist({ items }) {
   // Plain bullets in priority order; finished items are struck through at the bottom.
   const ordered = [...items].sort((a, b) => Number(!!a.done) - Number(!!b.done))
+  if (!ordered.length) return <p className="text-sm text-stone-400">Nothing here right now ✓</p>
   return (
     <ul className="space-y-1 text-sm text-stone-700">
       {ordered.map((it) => (
