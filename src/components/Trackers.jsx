@@ -81,11 +81,13 @@ export function CareTracker({ items }) {
 export function DateLog({ dates }) {
   const today = startOfToday()
   const rows = [...dates]
-    .map((d) => ({ from: parse(d.from), to: d.to ? parse(d.to) : null, reminder: d.reminder }))
+    .map((d) => ({ from: parse(d.from), to: d.to ? parse(d.to) : null, reminder: d.reminder, pinned: d.pinned }))
     .sort((a, b) => a.from - b.from)
     .map((r, i, arr) => ({ ...r, gap: i > 0 ? daysBetween(arr[i - 1].from, r.from) : null }))
   const byYear = {}
   for (const r of [...rows].reverse()) (byYear[r.from.getFullYear()] ||= []).push(r)
+  // Pinned entries (e.g. one with a pending reminder) go to the top of their year.
+  for (const y of Object.keys(byYear)) byYear[y].sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned))
 
   return (
     <div className="space-y-4">
@@ -120,21 +122,30 @@ export function DateLog({ dates }) {
   )
 }
 
-function Reminder({ date, text, today }) {
+function Reminder({ date, text, today, pending, tag }) {
   const d = parse(date)
   const left = daysBetween(today, d)
   const when = left === 0 ? 'today' : left === 1 ? 'tomorrow' : left > 0 ? `in ${left} days` : `${-left} days ago`
+  const tone = pending
+    ? 'border-rose-400 bg-rose-50 text-rose-900'
+    : left >= 0
+      ? 'border-amber-300 bg-amber-50 text-amber-900'
+      : 'border-stone-200 bg-stone-50 text-stone-500'
   return (
-    <div
-      className={`flex items-center gap-2 rounded-lg border ${
-        left >= 0 ? 'border-amber-300 bg-amber-50 text-amber-900' : 'border-stone-200 bg-stone-50 text-stone-500'
-      } mt-2 px-2.5 py-1.5 text-xs`}
-    >
-      <span>⏰</span>
-      <span className="flex-1">
-        <strong>{text}</strong> · {fmtDate(d)}
-      </span>
-      <span className="shrink-0 font-semibold">{when}</span>
+    <div className={`mt-2 rounded-lg border px-2.5 py-1.5 text-xs ${tone}`}>
+      <div className="flex items-center gap-2">
+        <span>⏰</span>
+        <span className="flex-1">
+          <strong>{text}</strong> · {fmtDate(d)}
+        </span>
+        <span className="shrink-0 font-semibold">{when}</span>
+      </div>
+      {(pending || tag) && (
+        <div className="mt-1.5 flex flex-wrap gap-1.5">
+          {pending && <span className="rounded bg-rose-600 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white">Pending</span>}
+          {tag && <span className="rounded bg-rose-100 px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-rose-700 ring-1 ring-rose-400">{tag}</span>}
+        </div>
+      )}
     </div>
   )
 }
