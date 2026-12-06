@@ -216,6 +216,7 @@ export default {
         { id: 'todo-airtel', text: 'Convert Airtel SIM from postpaid to prepaid', done: false },
         { id: 'todo-screenguard', text: 'Apply iPhone screen guard', done: false },
         { id: 'todo-laptop', text: 'Return the extra office laptop (Amazon)', done: false },
+        { id: 'todo-home-cameras', text: 'Install the home cameras (kitchen and bedroom)', done: false },
       ],
     },
 
@@ -227,9 +228,6 @@ export default {
       tags: [],
       body: '',
       items: [
-        { id: 'grocery-frozen-corn', text: 'Frozen sweet corn', done: false },
-        { id: 'grocery-paneer', text: 'Paneer', done: false },
-        { id: 'grocery-dalia', text: 'Dalia', done: false },
       ],
     },
 
@@ -319,7 +317,6 @@ export default {
         { id: 'buy-tongue-cleaner', text: 'Tongue cleaner', done: false },
         { id: 'buy-soap', text: 'Soap', done: false },
         { id: 'buy-soap-stand', text: 'Soap stand', done: false },
-        { id: 'buy-home-cameras', text: 'Home cameras: one for the kitchen, one for the bedroom', done: false },
       ],
     },
 
