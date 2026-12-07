@@ -83,7 +83,7 @@ export default {
           id: 'slot-2000',
           start: '20:00',
           end: '21:00',
-          days: { ...weekdays('DBMS – 1 video'), Sat: 'Create 7 Instagram reels', Sun: 'Business' },
+          days: { ...weekdays('DBMS / OS / System design – 1 video'), Sat: 'Create 7 Instagram reels', Sun: 'Business' },
         },
         {
           id: 'slot-2100',
