@@ -218,6 +218,7 @@ export default {
         { id: 'todo-laptop', text: 'Return the extra office laptop (Amazon)', done: false },
         { id: 'todo-dermatologist', text: 'Visit a dermatologist for hair and skin', done: false },
         { id: 'todo-dad-phone', text: 'Buy a handy phone for Papa that is comfortable to hold', done: false },
+        { id: 'todo-videos', text: 'Create 7 short videos (1–2 min) for YouTube and Instagram, and 2 long YouTube videos', done: false },
       ],
     },
 
