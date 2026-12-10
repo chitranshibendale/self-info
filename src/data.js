@@ -312,6 +312,7 @@ export default {
         { id: 'buy-helmet', text: 'Helmet', done: false },
         { id: 'buy-chaptix', text: 'Chaptix lip balm', done: false },
         { id: 'buy-lipstick', text: 'Lipstick', done: false },
+        { id: 'buy-eyeshadow', text: 'Eyeshadow palette', done: false },
         { id: 'buy-riding-gear', text: 'Riding gear', done: false },
         { id: 'buy-nike', text: 'Nike shoes', done: false },
         { id: 'buy-running-bra', text: 'Running sports bra', done: false },
