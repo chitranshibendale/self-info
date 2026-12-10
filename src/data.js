@@ -217,6 +217,7 @@ export default {
         { id: 'todo-screenguard', text: 'Apply iPhone screen guard', done: false },
         { id: 'todo-laptop', text: 'Return the extra office laptop (Amazon)', done: false },
         { id: 'todo-dermatologist', text: 'Visit a dermatologist for hair and skin', done: false },
+        { id: 'todo-dad-phone', text: 'Buy a handy phone for Papa that is comfortable to hold', done: false },
       ],
     },
 
