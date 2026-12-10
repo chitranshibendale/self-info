@@ -216,7 +216,6 @@ export default {
         { id: 'todo-airtel', text: 'Convert Airtel SIM from postpaid to prepaid', done: false },
         { id: 'todo-screenguard', text: 'Apply iPhone screen guard', done: false },
         { id: 'todo-laptop', text: 'Return the extra office laptop (Amazon)', done: false },
-        { id: 'todo-home-cameras', text: 'Install the home cameras (kitchen and bedroom)', done: false },
       ],
     },
 
