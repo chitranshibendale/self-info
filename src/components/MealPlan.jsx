@@ -208,8 +208,16 @@ function Item({ it }) {
           <ul className="mt-1 space-y-0.5 border-l-2 pl-3 text-xs opacity-80" style={{ borderColor: C.sage }}>
             {it.parts.map((p) => (
               <li key={p.item}>
-                {p.item} · {p.protein ? `${fmt(p.protein)} g protein · ` : ''}
-                {fmt(p.kcal)} kcal
+                {p.detail ? (
+                  <>
+                    {p.item} ({p.detail})
+                  </>
+                ) : (
+                  <>
+                    {p.item} · {p.protein ? `${fmt(p.protein)} g protein · ` : ''}
+                    {fmt(p.kcal)} kcal
+                  </>
+                )}
               </li>
             ))}
           </ul>

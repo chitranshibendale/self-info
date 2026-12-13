@@ -530,10 +530,13 @@ export default {
       tags: [],
       body: '',
       notes: [
+        'Everything is for ONE person only: every quantity, calorie and protein number is my single serving',
         'Goals: healthy hair growth, scalp health, overall nutrition, muscle development, fat reduction and keeping my current weight',
         'Daily targets: 90–110 g protein · 1,900–2,100 kcal · 25–30 g fibre · 2–2.5 litres of water',
         'Three meals only (8:00 AM, 1:00 PM, 7:30 PM). All fruit is at breakfast. The 250 ml high-protein milk is counted once a day, in the smoothie or on its own',
-        'Weights are for my single serving: chicken, fish and vegetables are raw weights, rice and dal are dry weights, and each chapati is 30 g whole-wheat atta',
+        'Chicken is Licious Chicken Curry Cut (small pieces, bone-in): 127 kcal and 21.6 g protein per 100 g of meat. 200 g raw with about 30% bone ≈ 140 g edible meat ≈ 178 kcal, 30.2 g protein, 6.3 g fat (estimated)',
+        'Mutton liver only once a week (Thursday lunch): it is very high in vitamin A, and too much vitamin A can contribute to hair loss',
+        'Weights: chicken, fish, liver and vegetables are raw weights, rice and dal are dry weights, and each chapati is 30 g whole-wheat atta',
         'Iron-rich meals include lemon, tomato or capsicum for vitamin C. Avoid tea and coffee for 1–2 hours around them',
         'All nutrition values are estimates. Check the high-protein milk and high-protein paneer labels',
       ],
@@ -572,9 +575,9 @@ export default {
               label: '🍱 Lunch',
               time: '1:00 PM',
               items: [
-                { item: 'Homemade chicken curry', nutrients: ['Vitamin B6', 'Zinc', 'Selenium'], protein: 28.9, kcal: 280, fibre: 2.2,
+                { item: 'Homemade chicken curry', nutrients: ['Vitamin B6', 'Zinc', 'Selenium'], protein: 32.1, kcal: 314, fibre: 2.2,
                   parts: [
-                    { item: '120 g raw boneless chicken breast', protein: 27, kcal: 144 },
+                    { item: 'Chicken Curry Cut – 200 g raw bone-in', protein: 30.2, kcal: 178, detail: 'Protein: ~30.2 g | Calories: ~178 kcal | Fat: ~6.3 g | Rich in iron, zinc, vitamin B6, vitamin B12 and selenium' },
                     { item: '50 g onion', protein: 0.6, kcal: 20 },
                     { item: '100 g tomato', protein: 0.9, kcal: 18 },
                     { item: '10 g ginger, garlic and spices', protein: 0.4, kcal: 10 },
@@ -594,16 +597,16 @@ export default {
               label: '🍲 Dinner',
               time: '7:30 PM',
               items: [
-                { item: 'Moong dal khichdi', nutrients: ['Iron', 'Folate', 'Magnesium', 'Beta-carotene'], protein: 17.8, kcal: 580, fibre: 7.2,
+                { item: 'Moong dal khichdi', nutrients: ['Iron', 'Folate', 'Magnesium', 'Beta-carotene'], protein: 16.6, kcal: 563, fibre: 6.8,
                   parts: [
-                    { item: '40 g dry moong dal', protein: 9.6, kcal: 139 },
+                    { item: '35 g dry moong dal', protein: 8.4, kcal: 122 },
                     { item: '90 g dry rice', protein: 6.8, kcal: 315 },
                     { item: '50 g carrots', protein: 0.5, kcal: 20 },
                     { item: '50 g beans', protein: 0.9, kcal: 16 },
                     { item: '2 tsp ghee', protein: 0, kcal: 90 },
                   ],
                 },
-                { item: 'Curd (150 g)', nutrients: ['Calcium', 'Vitamin B12'], protein: 5.2, kcal: 90, fibre: 0 },
+                { item: 'Curd (120 g)', nutrients: ['Calcium', 'Vitamin B12'], protein: 4.2, kcal: 72, fibre: 0 },
               ],
             },
           ],
@@ -641,9 +644,9 @@ export default {
               label: '🍱 Lunch',
               time: '1:00 PM',
               items: [
-                { item: 'Palak chicken curry (with lemon juice)', nutrients: ['Iron', 'Folate', 'Zinc', 'Vitamin B6', 'Vitamin K'], protein: 32.8, kcal: 307, fibre: 4.9,
+                { item: 'Palak chicken curry (with lemon juice)', nutrients: ['Iron', 'Folate', 'Zinc', 'Vitamin B6', 'Vitamin K'], protein: 36, kcal: 341, fibre: 4.9,
                   parts: [
-                    { item: '120 g raw boneless chicken breast', protein: 27, kcal: 144 },
+                    { item: 'Chicken Curry Cut – 200 g raw bone-in', protein: 30.2, kcal: 178, detail: 'Protein: ~30.2 g | Calories: ~178 kcal | Fat: ~6.3 g | Rich in iron, zinc, vitamin B6, vitamin B12 and selenium' },
                     { item: '150 g raw spinach', protein: 4.3, kcal: 34 },
                     { item: '50 g onion', protein: 0.6, kcal: 20 },
                     { item: '50 g tomato', protein: 0.5, kcal: 9 },
@@ -708,9 +711,9 @@ export default {
               label: '🍱 Lunch',
               time: '1:00 PM',
               items: [
-                { item: 'Chicken vegetable pulao', nutrients: ['Vitamin B6', 'Zinc', 'Selenium', 'Beta-carotene', 'Folate'], protein: 38.8, kcal: 742, fibre: 6.9,
+                { item: 'Chicken vegetable pulao', nutrients: ['Vitamin B6', 'Zinc', 'Selenium', 'Beta-carotene', 'Folate'], protein: 42, kcal: 776, fibre: 6.9,
                   parts: [
-                    { item: '120 g raw boneless chicken breast', protein: 27, kcal: 144 },
+                    { item: 'Chicken Curry Cut – 200 g raw bone-in', protein: 30.2, kcal: 178, detail: 'Protein: ~30.2 g | Calories: ~178 kcal | Fat: ~6.3 g | Rich in iron, zinc, vitamin B6, vitamin B12 and selenium' },
                     { item: '110 g dry rice', protein: 8.2, kcal: 385 },
                     { item: '60 g carrots', protein: 0.5, kcal: 25 },
                     { item: '60 g beans', protein: 1.1, kcal: 19 },
@@ -719,9 +722,9 @@ export default {
                     { item: '3 tsp oil', protein: 0, kcal: 133 },
                   ],
                 },
-                { item: 'Cucumber raita', nutrients: ['Calcium', 'Vitamin B12'], protein: 5.5, kcal: 98, fibre: 0.2,
+                { item: 'Cucumber raita', nutrients: ['Calcium', 'Vitamin B12'], protein: 4.5, kcal: 80, fibre: 0.2,
                   parts: [
-                    { item: '150 g curd', protein: 5.2, kcal: 90 },
+                    { item: '120 g curd', protein: 4.2, kcal: 72 },
                     { item: '50 g cucumber', protein: 0.3, kcal: 8 },
                   ],
                 },
@@ -731,9 +734,9 @@ export default {
               label: '🍲 Dinner',
               time: '7:30 PM',
               items: [
-                { item: 'High-protein paneer bhurji', nutrients: ['Calcium', 'Vitamin B12', 'Vitamin C'], protein: 9.6, kcal: 215, fibre: 3.1,
+                { item: 'High-protein paneer bhurji', nutrients: ['Calcium', 'Vitamin B12', 'Vitamin C'], protein: 8.3, kcal: 202, fibre: 3.1,
                   parts: [
-                    { item: '30 g high-protein paneer', protein: 7.5, kcal: 78 },
+                    { item: '25 g high-protein paneer', protein: 6.2, kcal: 65 },
                     { item: '50 g onion', protein: 0.6, kcal: 20 },
                     { item: '50 g tomato', protein: 0.5, kcal: 9 },
                     { item: '100 g capsicum', protein: 1, kcal: 20 },
@@ -755,13 +758,13 @@ export default {
           iso: '2026-12-17',
           date: 'Thursday, 17 December',
           short: '17 Dec',
-          focus: 'Iron, zinc, folate & antioxidants',
+          focus: 'Heme iron, vitamin B12, vitamin A, folate, copper & zinc, for healthy hair follicles and red blood cells',
           meals: [
             {
               label: '🍳 Breakfast',
               time: '8:00 AM',
               items: [
-                { item: '2 boiled eggs', nutrients: ['Biotin', 'Vitamin B12', 'Selenium'], protein: 12, kcal: 144, fibre: 0, ref: 'food-boiled-eggs' },
+                { item: '3 boiled eggs', nutrients: ['Biotin', 'Vitamin B12', 'Selenium'], protein: 18, kcal: 216, fibre: 0, ref: 'food-boiled-eggs' },
                 { item: 'High-protein smoothie (with the 250 ml high-protein milk)', nutrients: ['Omega-3 ALA', 'Zinc', 'Magnesium', 'Calcium'], protein: 33.8, kcal: 507, fibre: 9.4, ref: 'food-protein-smoothie',
                   parts: [
                     { item: '250 ml Akshayakalpa high-protein milk', protein: 25, kcal: 160 },
@@ -783,12 +786,12 @@ export default {
               label: '🍱 Lunch',
               time: '1:00 PM',
               items: [
-                { item: 'Chicken masala', nutrients: ['Zinc', 'Vitamin B6', 'Selenium'], protein: 28.9, kcal: 280, fibre: 2.2,
+                { item: 'Homemade mutton kaleji masala (goat liver curry)', nutrients: ['Heme iron', 'Vitamin B12', 'Vitamin A', 'Folate', 'Copper', 'Zinc'], protein: 13.9, kcal: 200, fibre: 2.2,
                   parts: [
-                    { item: '120 g raw boneless chicken breast', protein: 27, kcal: 144 },
+                    { item: '60 g raw mutton liver', protein: 12, kcal: 64 },
                     { item: '50 g onion', protein: 0.6, kcal: 20 },
                     { item: '100 g tomato', protein: 0.9, kcal: 18 },
-                    { item: '10 g ginger, garlic and spices', protein: 0.4, kcal: 10 },
+                    { item: '10 g ginger, garlic, turmeric, cumin and spices', protein: 0.4, kcal: 10 },
                     { item: '2 tsp oil', protein: 0, kcal: 88 },
                   ],
                 },
@@ -798,16 +801,21 @@ export default {
                     { item: '1 tsp ghee', protein: 0, kcal: 45 },
                   ],
                 },
-                { item: 'Cucumber salad (100 g)', nutrients: ['Vitamin K'], protein: 0.7, kcal: 15, fibre: 0.5 },
+                { item: 'Cucumber salad with lemon juice', nutrients: ['Vitamin K', 'Vitamin C'], protein: 0.7, kcal: 17, fibre: 0.5,
+                  parts: [
+                    { item: '100 g cucumber', protein: 0.7, kcal: 15 },
+                    { item: 'Lemon juice', protein: 0, kcal: 2 },
+                  ],
+                },
               ],
             },
             {
               label: '🍲 Dinner',
               time: '7:30 PM',
               items: [
-                { item: 'Chole chawal (with lemon juice)', nutrients: ['Iron', 'Folate', 'Magnesium', 'Fibre'], protein: 16.6, kcal: 669, fibre: 10.1,
+                { item: 'Chole chawal (with lemon juice)', nutrients: ['Iron', 'Folate', 'Magnesium', 'Fibre'], protein: 20.4, kcal: 741, fibre: 13.5,
                   parts: [
-                    { item: '40 g dry chickpeas', protein: 7.6, kcal: 146 },
+                    { item: '60 g dry chickpeas', protein: 11.4, kcal: 218 },
                     { item: '100 g dry rice', protein: 7.5, kcal: 350 },
                     { item: '50 g onion', protein: 0.6, kcal: 20 },
                     { item: '100 g tomato', protein: 0.9, kcal: 18 },
