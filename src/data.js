@@ -215,7 +215,8 @@ export default {
       items: [
         { id: 'todo-airtel', text: 'Convert Airtel SIM from postpaid to prepaid', done: false },
         { id: 'todo-laptop', text: 'Return the extra office laptop (Amazon)', done: false },
-        { id: 'todo-dermatologist', text: 'Visit a dermatologist for hair and skin', done: false },
+        { id: 'todo-dermatologist', text: 'Visit a dermatologist for skin and hair at AIIMS Bhopal or at Skincity Bhopal (est. 2011, Dr. Meenakshi Tandon)', done: false },
+        { id: 'todo-health-checkup', text: 'Get a full health checkup done', done: false },
         { id: 'todo-dad-phone', text: 'Buy a handy phone for Papa that is comfortable to hold', done: false },
         { id: 'todo-videos', text: 'Create 7 short videos (1–2 min) for YouTube and Instagram, and 2 long YouTube videos', done: false },
       ],
