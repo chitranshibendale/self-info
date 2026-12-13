@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 
 // Each section gets its own URL: /food, /to-do, /calorie-tracker …
 // The home page (/) opens the first section (Routine).
-// BASE_URL is '/' locally and '/self-info/' on GitHub Pages.
+// BASE_URL is '/' (set by `base` in vite.config.js).
 const BASE = import.meta.env.BASE_URL
 
 export const slugOf = (section) => section.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
