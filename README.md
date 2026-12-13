@@ -3,7 +3,7 @@
 A personal, **read-only** info page: sections, notes, money, plans, to-dos and a weekly timetable.
 React + Tailwind, no backend, no database, nothing saved in the browser.
 
-- Live site: hosted on Vercel from this private repo (redeploys on every push to `main`)
+- Live site: https://chitranshibendale.github.io/self-info/ (redeploys on every push to `main`)
 - Run locally: `npm install` then `npm run dev`
 
 ## Adding or changing content
