@@ -11,7 +11,6 @@ const MONEY = 'sec-money'
 const TODO = 'sec-todo'
 const FOOD = 'sec-food'
 const RECIPES = 'sec-recipes'
-const CALORIES = 'sec-calories'
 
 
 const weekdays = (text) => ({ Mon: text, Tue: text, Wed: text, Thu: text, Fri: text })
@@ -33,7 +32,6 @@ export default {
         { id: 'dinner', name: 'Dinner', emoji: '🍲' },
       ],
     },
-    { id: CALORIES, name: 'Calorie Tracker', emoji: '🔥', color: 'amber' },
     { id: TODO, name: 'To-Do', emoji: '📝', color: 'amber' },
     { id: SELFCARE, name: 'Self-care', emoji: '💅', color: 'violet' },
     { id: TRACKING, name: 'Tracking', emoji: '📅', color: 'sky' },
@@ -48,13 +46,6 @@ export default {
       title: 'Weekly Timetable',
       tags: ['timetable', 'daily'],
       body: '',
-      // Shown in a box below the timetable, not inside it.
-      selfCare: [
-        { day: 'Mon', text: 'Hair wash + Hair mask' },
-        { day: 'Fri', text: 'Hair wash + Face mask (at night)' },
-        { day: 'Sun', text: 'Body scrub (mCaffeine)' },
-        { day: 'Sun', text: 'Apply glycolic acid on underarms' },
-      ],
       slots: [
         {
           id: 'slot-0600',
@@ -78,19 +69,19 @@ export default {
           id: 'slot-1900',
           start: '19:00',
           end: '20:00',
-          days: { ...weekdays('DSA – 1 question'), Sat: 'Create 7 Instagram reels', Sun: 'Business' },
+          days: { ...weekdays('DSA'), Sat: 'Create 7 Instagram reels', Sun: 'Personal work' },
         },
         {
           id: 'slot-2000',
           start: '20:00',
           end: '21:00',
-          days: { ...weekdays('DBMS / OS / System design – 1 video'), Sat: 'Create 7 Instagram reels', Sun: 'Business' },
+          days: { ...weekdays('System design'), Sat: 'Create 7 Instagram reels', Sun: 'Personal work' },
         },
         {
           id: 'slot-2100',
           start: '21:00',
           end: '22:00',
-          days: { ...weekdays('Business work'), Sat: 'Create 7 Instagram reels', Sun: 'Business' },
+          days: { ...weekdays('Personal work'), Sat: 'Create 7 Instagram reels', Sun: 'Personal work' },
         },
         {
           id: 'slot-2200',
@@ -98,20 +89,6 @@ export default {
           end: '06:00',
           days: { ...weekdays('Sleep'), Sat: 'Sleep', Sun: 'Sleep' },
         },
-      ],
-    },
-
-    {
-      id: 'selfcare-tracker',
-      sectionId: SELFCARE,
-      type: 'care',
-      title: 'Self-care Tracker',
-      tags: [],
-      body: '',
-      // history: every date it was done ('YYYY-MM-DD'). Add new dates to the list.
-      items: [
-        { name: 'Full body wax', every: { months: 1 }, history: ['2026-11-21'] },
-        { name: 'Threading', every: { months: 1 }, history: ['2026-11-21'] },
       ],
     },
 
@@ -1254,22 +1231,5 @@ export default {
       body: '2 boiled eggs',
     },
 
-    {
-      id: 'body-profile',
-      sectionId: CALORIES,
-      type: 'body',
-      title: '🧍‍♀️ My body profile',
-      tags: [],
-      body: '',
-      // Update weight here when it changes; BMI and calories recalculate.
-      profile: {
-        weightKg: 57,
-        heightFt: 5,
-        heightIn: 6,
-        age: 25,
-        sex: 'female',
-        targetKcal: 1800,
-      },
-    },
   ],
 }
