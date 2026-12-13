@@ -23,6 +23,18 @@ const toneFor = (text) => {
 
 const fmtNum = (n) => new Intl.NumberFormat('en-IN').format(n)
 
+// Optional colour themes. 'sage': sage green, warm beige and ivory cream.
+const THEMES = {
+  sage: {
+    cell: 'bg-[#FBF8F0] text-[#3E4A3A] border-[#CBD5BF]',
+    accent: 'bg-[#EFE6D4] text-[#5A4930] border-[#DDCDAF]', // rows marked accent: true, e.g. Focus
+    head: 'bg-[#E4EBDA] text-[#4A5A43]',
+    today: 'bg-[#5E7354] text-white',
+    foot: 'bg-[#F4EEE2] text-[#4A5A43]',
+  },
+}
+const cellTone = (theme, slot, text) => (theme ? (slot.accent ? theme.accent : theme.cell) : toneFor(text))
+
 // A cell is either plain text, or { text, details: [{ item, qty, protein, kcal }] }.
 const cellText = (v) => (typeof v === 'string' ? v : v?.text || '').trim()
 const cellDetails = (v) => (typeof v === 'object' && v?.details) || []
@@ -46,7 +58,7 @@ function Details({ details, className = '' }) {
         const extra = [
           d.qty != null && `Qty ${d.qty}`,
           ...(d.nutrients || []),
-          d.protein != null && (d.nutrients ? `${d.protein} g protein` : `Protein ${d.protein} g`),
+          d.protein != null && !(d.nutrients && d.protein === 0) && (d.nutrients ? `${d.protein} g protein` : `Protein ${d.protein} g`),
           d.kcal != null && `${d.kcal} kcal`,
         ].filter(Boolean)
         return (
@@ -170,7 +182,8 @@ export function currentActivity(slots, date = new Date()) {
 }
 
 // dates (optional) puts a date under each day name, e.g. { Mon: '14 Dec', … }.
-export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free', targets, dates }) {
+export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free', targets, dates, theme: themeName }) {
+  const theme = THEMES[themeName]
   const now = useNow()
   const today = todayKey()
   const mins = now.getHours() * 60 + now.getMinutes()
@@ -209,22 +222,23 @@ export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free
           </span>
         </div>
       )}
-      <DayView slots={slots} today={today} nowSlotId={nowSlotId} emptyText={emptyText} targets={targets} dates={dates} />
+      <DayView slots={slots} today={today} nowSlotId={nowSlotId} emptyText={emptyText} targets={targets} dates={dates} theme={theme} />
       <div className="hidden overflow-x-auto rounded-xl border border-stone-200 sm:block">
         <table className="w-full min-w-[760px] border-collapse text-sm">
           <thead>
-            <tr className="bg-stone-50">
-              <th className="w-28 border-b border-stone-200 px-3 py-2 text-left text-xs font-medium uppercase tracking-wide text-stone-500">{rowHeader}</th>
+            <tr className={theme ? theme.head : 'bg-stone-50'}>
+              <th className={`w-28 border-b border-stone-200 px-3 py-2 text-left text-xs font-medium uppercase tracking-wide ${theme ? '' : 'text-stone-500'}`}>{rowHeader}</th>
               {DAYS.map((d) => (
                 <th
                   key={d}
                   className={`border-b border-stone-200 px-2 py-2 text-center text-xs font-semibold uppercase tracking-wide ${
-                    d === today ? 'bg-stone-900 text-white' : 'text-stone-600'
+                    d === today ? (theme ? theme.today : 'bg-stone-900 text-white') : theme ? '' : 'text-stone-600'
                   }`}
                 >
                   {d}
                   {d === today && <span className="ml-1 font-normal normal-case opacity-70">· today</span>}
                   {dates?.[d] && <div className="font-normal normal-case opacity-70">{dates[d]}</div>}
+                  {targets && <DayTotal totals={dayTotals(slots, d)} className="mt-0.5 normal-case" />}
                 </th>
               ))}
             </tr>
@@ -247,7 +261,7 @@ export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free
                     <td key={d} rowSpan={rs} className="border-b border-stone-100 p-1 align-top">
                       {text ? (
                         <div
-                          className={`flex h-full min-h-10 flex-col items-center justify-center rounded-lg border px-2 py-1.5 text-center text-xs font-medium leading-tight ${toneFor(text)} ${
+                          className={`flex h-full min-h-10 flex-col items-center justify-center rounded-lg border px-2 py-1.5 text-center text-xs font-medium leading-tight ${cellTone(theme, slot, text)} ${
                             isNow ? 'ring-2 ring-emerald-500 ring-offset-1' : ''
                           } ${d === today ? '' : 'opacity-90'}`}
                           style={rs > 1 ? { minHeight: `${rs * 2.75}rem` } : undefined}
@@ -267,8 +281,8 @@ export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free
           </tbody>
           {targets && (
             <tfoot>
-              <tr className="bg-stone-50">
-                <td className="px-3 py-2 align-top text-xs font-semibold text-stone-800">📊 Achieved</td>
+              <tr className={theme ? theme.foot : 'bg-stone-50'}>
+                <td className="px-3 py-2 align-top text-xs font-semibold">📊 Achieved</td>
                 {DAYS.map((d) => (
                   <td key={d} className={`px-2 py-2 text-center align-top ${d === today ? 'text-stone-900' : 'text-stone-600'}`}>
                     <Achieved totals={dayTotals(slots, d)} targets={targets} />
@@ -279,12 +293,45 @@ export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free
           )}
         </table>
       </div>
+      {targets && <WeekSummary slots={slots} theme={theme} />}
+    </div>
+  )
+}
+
+// Day's calories and protein, shown at the top of each day.
+function DayTotal({ totals, className = '' }) {
+  const parts = [totals.kcal != null && `${fmtNum(totals.kcal)} kcal`, totals.protein != null && `${totals.protein} g protein`].filter(Boolean)
+  if (!parts.length) return null
+  return <div className={`text-[10px] font-bold leading-tight ${className}`}>{parts.join(' · ')}</div>
+}
+
+// Whole-week totals and daily averages, under the table.
+function WeekSummary({ slots, theme }) {
+  const days = DAYS.map((d) => dayTotals(slots, d))
+  const kcal = days.reduce((n, t) => n + (t.kcal || 0), 0)
+  const protein = Math.round(days.reduce((n, t) => n + (t.protein || 0), 0) * 10) / 10
+  if (!kcal && !protein) return null
+  const avg = (n) => Math.round((n / DAYS.length) * 10) / 10
+  const tiles = [
+    kcal > 0 && ['Weekly calories', `${fmtNum(kcal)} kcal`],
+    kcal > 0 && ['Daily average', `${fmtNum(Math.round(kcal / DAYS.length))} kcal`],
+    protein > 0 && ['Weekly protein', `${protein} g`],
+    protein > 0 && ['Daily average', `${avg(protein)} g`],
+  ].filter(Boolean)
+  return (
+    <div className={`grid grid-cols-2 gap-2 rounded-xl p-3 sm:grid-cols-4 ${theme ? theme.foot : 'bg-stone-50 text-stone-700'}`}>
+      {tiles.map(([label, value], i) => (
+        <div key={i} className="rounded-lg bg-white/70 px-3 py-2">
+          <div className="text-[10px] font-semibold uppercase tracking-wide opacity-70">{label}</div>
+          <div className="text-base font-bold">{value}</div>
+        </div>
+      ))}
     </div>
   )
 }
 
 // Phone layout: pick a day, see that day's schedule as a list.
-function DayView({ slots, today, nowSlotId, emptyText, targets, dates }) {
+function DayView({ slots, today, nowSlotId, emptyText, targets, dates, theme }) {
   const [day, setDay] = useState(today)
   // Join back-to-back slots with the same activity (e.g. Sat 7–10 PM reels).
   const items = []
@@ -293,7 +340,7 @@ function DayView({ slots, today, nowSlotId, emptyText, targets, dates }) {
     const prev = items[items.length - 1]
     if (s.label) {
       // Named rows (e.g. meals) always show, even when nothing is planned yet.
-      items.push({ text, title: cellText(s.days?.[day]), details: cellDetails(s.days?.[day]), label: s.label, ids: [s.id] })
+      items.push({ text, title: cellText(s.days?.[day]), details: cellDetails(s.days?.[day]), label: s.label, ids: [s.id], slot: s })
       continue
     }
     if (prev && !prev.label && text && prev.text === text) {
@@ -311,7 +358,7 @@ function DayView({ slots, today, nowSlotId, emptyText, targets, dates }) {
             type="button"
             onClick={() => setDay(d)}
             className={`rounded-lg py-2 text-xs font-semibold ${
-              d === day ? 'bg-stone-900 text-white' : d === today ? 'bg-stone-200 text-stone-900' : 'bg-stone-100 text-stone-600'
+              d === day ? (theme ? theme.today : 'bg-stone-900 text-white') : d === today ? 'bg-stone-200 text-stone-900' : theme ? theme.head : 'bg-stone-100 text-stone-600'
             }`}
           >
             {d}
@@ -319,6 +366,12 @@ function DayView({ slots, today, nowSlotId, emptyText, targets, dates }) {
           </button>
         ))}
       </div>
+      {targets && dates?.[day] && (
+        <div className={`mb-2 flex items-center justify-between rounded-lg px-3 py-2 text-xs ${theme ? theme.head : 'bg-stone-100 text-stone-700'}`}>
+          <span className="font-semibold">{day}, {dates[day]}</span>
+          <DayTotal totals={dayTotals(slots, day)} className="text-xs" />
+        </div>
+      )}
       <ol className="space-y-1.5">
         {items.map((it, i) => {
           const isNow = day === today && it.ids.includes(nowSlotId)
@@ -336,7 +389,7 @@ function DayView({ slots, today, nowSlotId, emptyText, targets, dates }) {
               </div>
               <div
                 className={`flex flex-1 items-center rounded-lg border px-3 py-2.5 text-sm font-medium ${
-                  it.text ? toneFor(it.text) : 'border-dashed border-stone-200 text-stone-400'
+                  it.text ? (it.slot ? cellTone(theme, it.slot, it.text) : toneFor(it.text)) : 'border-dashed border-stone-200 text-stone-400'
                 } ${isNow ? 'ring-2 ring-emerald-500 ring-offset-1' : ''}`}
               >
                 <span className="flex-1">
@@ -351,8 +404,8 @@ function DayView({ slots, today, nowSlotId, emptyText, targets, dates }) {
         })}
       </ol>
       {targets && (
-        <div className="mt-2 flex items-center gap-3 rounded-lg bg-stone-50 px-3 py-2.5">
-          <span className="w-20 shrink-0 text-right text-xs font-semibold text-stone-800">📊 Achieved</span>
+        <div className={`mt-2 mb-3 flex items-center gap-3 rounded-lg px-3 py-2.5 ${theme ? theme.foot : 'bg-stone-50'}`}>
+          <span className="w-20 shrink-0 text-right text-xs font-semibold">📊 Achieved</span>
           <Achieved totals={dayTotals(slots, day)} targets={targets} />
         </div>
       )}
