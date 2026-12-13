@@ -12,7 +12,9 @@ const TODO = 'sec-todo'
 const FOOD = 'sec-food'
 const CALORIES = 'sec-calories'
 
-const SALAD = { item: 'Creamy paneer & vegetable salad', ref: 'food-paneer-veg-salad' }
+
+// A meal item: name with quantity, nutrients (comma-separated), grams of protein, optional recipe card id.
+const F = (item, nutrients, protein, ref) => ({ item, nutrients: nutrients.split(', '), protein, ...(ref && { ref }) })
 
 const weekdays = (text) => ({ Mon: text, Tue: text, Wed: text, Thu: text, Fri: text })
 
@@ -526,78 +528,217 @@ export default {
       id: 'food-weekly',
       sectionId: FOOD,
       type: 'timetable',
-      title: '🍽️ Weekly Meal Plan (Target: 1,800 kcal/day)',
-      targets: { kcal: 1800, protein: [80, 100] },
+      title: '🍽️ Weekly Meal Plan · 14–20 Dec 2026 (Target: 1,900–2,100 kcal/day)',
+      targets: { kcal: [1900, 2100], protein: [90, 110] },
+      dates: { Mon: '14 Dec', Tue: '15 Dec', Wed: '16 Dec', Thu: '17 Dec', Fri: '18 Dec', Sat: '19 Dec', Sun: '20 Dec' },
       rowHeader: 'Meal',
       emptyText: 'Not planned yet',
       tags: [],
-      body: 'Planned week by week: this week’s plan now, and next week’s plan every Sunday',
-      // Fill in what to eat: days: { Mon: '…', Tue: '…', … }
+      body: [
+        'This week: Monday 14 to Sunday 20 December 2026',
+        'Goals: hair growth, scalp health, overall health, muscle building and fat loss without losing body weight',
+        'Daily targets: 90–110 g protein · 1,900–2,100 kcal · 25–30 g fibre · 2–2.5 litres of water',
+        'Week total: about 763 g protein (about 109 g a day)',
+        'Chicken, fish, prawns, rice, quinoa and boiled legumes are cooked weights. High-protein paneer = 25 g protein per 100 g, Greek yogurt = 8 g per 100 g, high-protein milk = 25 g per 250 ml',
+        'Values are approximate, so check product labels. If a day falls short on calories, add more carbs or healthy fats',
+      ].join('\n'),
+      // Each item: F(name with quantity, nutrients, grams of protein, optional recipe card id).
       slots: [
         {
-          id: 'meal-breakfast',
-          label: '🍳 Breakfast',
+          id: 'meal-focus',
+          label: '🎯 Focus',
           days: {
-            Mon: 'Oats + 1 guava',
-            Tue: 'Vegetable upma + 1 guava',
-            Wed: {
-              // ref links the item to its recipe card on the Food page.
+            Mon: 'Omega-3, vitamin D & scalp health',
+            Tue: 'Iron, vitamin C & folate',
+            Wed: 'Zinc, selenium & vitamin B12',
+            Thu: 'Gut health, iron & plant-based nutrition',
+            Fri: 'Omega-3, vitamin D & vitamin B12',
+            Sat: 'Muscle recovery, vitamin E & antioxidants',
+            Sun: 'Balanced nutrition & muscle recovery',
+          },
+        },
+        {
+          id: 'meal-breakfast',
+          label: '🍳 Breakfast (8 AM)',
+          days: {
+            Mon: {
               details: [
-                { item: 'High-protein oats, banana & dry fruit smoothie', qty: 1, protein: 35, kcal: 640, ref: 'food-oats-smoothie' },
-                { item: 'Boiled eggs', qty: 2, protein: 12, kcal: 140, ref: 'food-boiled-eggs' }, // 6 g protein per egg
-                { item: 'Guava', qty: 1, protein: 2.6, kcal: 70, ref: 'food-guava' },
+                F('2 eggs', 'Biotin, B12, Selenium', 12, 'food-boiled-eggs'),
+                F('Protein smoothie', 'Omega-3 ALA, Zinc, Calcium, Magnesium', 39, 'food-protein-smoothie'),
+                F('100 g guava', 'Vitamin C, Fibre', 2, 'food-guava'),
               ],
             },
-            Thu: 'Vegetable poha + 1 guava',
-            Fri: 'Vegetable omelette + 1 guava',
-            Sat: 'Oats + 1 guava',
-            Sun: '1 guava',
+            Tue: {
+              details: [
+                F('2 eggs', 'Biotin, B12, Selenium', 12, 'food-boiled-eggs'),
+                F('Protein smoothie', 'Omega-3 ALA, Zinc, Magnesium', 39, 'food-protein-smoothie'),
+                F('1 orange', 'Vitamin C, Antioxidants', 1),
+              ],
+            },
+            Wed: {
+              details: [
+                F('100 g high-protein paneer bhurji', 'Calcium, B12', 25),
+                F('2 slices multigrain bread', 'Fibre, B vitamins', 8),
+                F('1 kiwi', 'Vitamin C, Antioxidants', 1),
+                F('5 almonds', 'Vitamin E, Magnesium', 1),
+              ],
+            },
+            Thu: {
+              details: [
+                F('2 eggs', 'Biotin, B12, Selenium', 12, 'food-boiled-eggs'),
+                F('Protein smoothie', 'Omega-3 ALA, Zinc, Magnesium', 39, 'food-protein-smoothie'),
+                F('150 g papaya', 'Vitamins A and C, Fibre', 1),
+              ],
+            },
+            Fri: {
+              details: [
+                F('2 eggs', 'Biotin, B12, Selenium', 12, 'food-boiled-eggs'),
+                F('Protein smoothie', 'Omega-3 ALA, Zinc, Calcium', 39, 'food-protein-smoothie'),
+                F('100 g blueberries and strawberries', 'Anthocyanins, Vitamin C', 1),
+              ],
+            },
+            Sat: {
+              details: [
+                F('2 eggs', 'Biotin, B12, Selenium', 12, 'food-boiled-eggs'),
+                F('50 g mushrooms', 'Selenium, B vitamins', 2),
+                F('20 g cheese', 'Calcium, B12', 5),
+                F('1 slice multigrain toast', 'Fibre', 4),
+                F('250 ml high-protein milk', 'Calcium, B12', 25, 'food-milk'),
+                F('2 whole walnuts', 'Omega-3 ALA, Copper', 1),
+              ],
+            },
+            Sun: {
+              details: [
+                F('2 eggs', 'Biotin, B12, Selenium', 12, 'food-boiled-eggs'),
+                F('Protein smoothie', 'Omega-3 ALA, Zinc, Magnesium', 39, 'food-protein-smoothie'),
+                F('200 g mixed fruit bowl', 'Vitamins A and C, Antioxidants', 2),
+              ],
+            },
           },
         },
         {
           id: 'meal-lunch',
-          label: '🍱 Lunch',
+          label: '🍱 Lunch (1 PM)',
           days: {
-            Mon: '2 chapati + beans sabji',
-            Tue: 'Brown rice + rajma',
-            Wed: {
+            Mon: {
               details: [
-                { item: 'Chapati', qty: 2, protein: 7, kcal: 204, ref: 'food-chapati' },
-                { item: 'Bhindi', qty: '250 g', protein: 4.8, kcal: 83 },
+                F('100 g salmon', 'Omega-3, Vitamin D, B12', 22),
+                F('150 g cooked rice', 'Carbohydrates', 4),
+                F('100 g broccoli', 'Vitamin C, Folate', 3),
               ],
             },
-            Thu: '2 chapati + palak (spinach)',
-            Fri: '2 chapati + matar sabji',
-            Sat: '2 chapati + broccoli',
+            Tue: {
+              details: [
+                F('80 g chicken breast', 'Zinc, Vitamin B6, Selenium', 25),
+                F('2 chapatis', 'Fibre, B vitamins', 8),
+                F('100 g cooked spinach', 'Iron, Folate, Vitamin K', 3),
+                F('80 g pomegranate', 'Antioxidants', 1),
+              ],
+            },
+            Wed: {
+              details: [
+                F('100 g prawns', 'Selenium, Zinc, Iodine, B12', 24),
+                F('150 g cooked rice', 'Carbohydrates', 4),
+                F('150 g mixed vegetables', 'Vitamins A and C, Fibre', 3),
+              ],
+            },
+            Thu: {
+              details: [
+                F('150 g boiled rajma', 'Iron, Folate, Potassium', 13),
+                F('150 g cooked rice', 'Carbohydrates', 4),
+                F('200 g curd', 'Calcium, B12', 7),
+                F('100 g cucumber salad', 'Vitamin K, Hydration', 1),
+              ],
+            },
+            Fri: {
+              details: [
+                F('100 g Indian mackerel (bangda fish)', 'Omega-3, Vitamin D, B12', 22),
+                F('150 g cooked rice', 'Carbohydrates', 4),
+                F('150 g mixed vegetables', 'Vitamins A and C, Fibre', 3),
+              ],
+            },
+            Sat: {
+              details: [
+                F('90 g chicken breast', 'Zinc, B6, Selenium', 28),
+                F('150 g cooked quinoa', 'Magnesium, Manganese', 6),
+                F('150 g mixed vegetables', 'Vitamins A and C', 3),
+                F('100 g guava', 'Vitamin C, Fibre', 2, 'food-guava'),
+                F('80 g pomegranate', 'Antioxidants', 1),
+              ],
+            },
+            Sun: {
+              details: [
+                F('100 g boiled chole', 'Iron, Folate', 9),
+                F('2 chapatis', 'Fibre, B vitamins', 8),
+                F('200 g curd', 'Calcium, B12', 7),
+                F('100 g cucumber and tomato salad', 'Lycopene, Vitamin C', 1),
+              ],
+            },
           },
         },
         {
-          id: 'meal-evening-snack',
-          label: '🥛 Evening snack',
-          days: Object.fromEntries(
-            ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => [
-              d,
-              { details: [{ item: 'Milk', qty: 1, protein: 25, kcal: 160, ref: 'food-milk' }] },
-            ]),
-          ),
-        },
-        {
           id: 'meal-dinner',
-          label: '🍲 Dinner',
-          // Every dinner has the salad, linked to its recipe card.
+          label: '🍲 Dinner (7:30 PM)',
           days: {
-            Mon: { details: [{ item: 'Moong dal khichdi' }, SALAD] },
-            Tue: { details: [{ item: '2 chapati + methi (fenugreek)' }, SALAD] },
-            Wed: {
+            Mon: {
               details: [
-                { item: 'Tomato, beetroot & paneer soup', qty: 1, protein: 15, kcal: 258, ref: 'food-tomato-beetroot-paneer-soup' },
-                SALAD,
+                F('50 g high-protein paneer', 'Calcium, B12', 12.5),
+                F('100 g mixed vegetable salad', 'Vitamins A and C', 2),
+                F('200 ml tomato soup', 'Lycopene, Potassium', 1.5),
+                F('100 g Greek yogurt', 'Calcium, B12', 8),
+                F('1 chapati', 'Fibre, B vitamins', 4),
               ],
             },
-            Thu: { details: [{ item: 'Vegetable dalia' }, SALAD] },
-            Fri: { details: [{ item: 'Rajma' }, SALAD] },
-            Sat: { details: [{ item: 'Chicken or soybean' }, SALAD] },
-            Sun: { details: [SALAD] },
+            Tue: {
+              details: [
+                F('250 g moong dal khichdi', 'Iron, Folate, Magnesium', 9),
+                F('200 g curd', 'Calcium, B12', 7),
+                F('20 g roasted chana', 'Iron, Fibre', 4),
+              ],
+            },
+            Wed: {
+              details: [
+                F('100 g boiled chickpeas', 'Iron, Folate', 9),
+                F('200 ml pumpkin soup', 'Beta-carotene, Potassium', 1),
+                F('1 chapati', 'Fibre, B vitamins', 4),
+                F('250 ml high-protein milk', 'Calcium, B12', 25, 'food-milk'),
+              ],
+            },
+            Thu: {
+              details: [
+                F('100 g firm tofu', 'Iron, Calcium if calcium-set', 15),
+                F('150 g cooked quinoa', 'Magnesium, Manganese', 6),
+                F('100 g Greek yogurt', 'Calcium, B12', 8),
+                F('10 g pumpkin seeds', 'Zinc, Iron, Magnesium', 3),
+                F('50 g stir-fried vegetables', 'Vitamins A and C', 1),
+              ],
+            },
+            Fri: {
+              details: [
+                F('40 g chicken breast in vegetable soup', 'Zinc, B6', 12),
+                F('100 g soup vegetables', 'Vitamin A, Potassium', 2),
+                F('1 slice whole-wheat toast', 'Fibre, B vitamins', 4),
+                F('100 g sweet potato', 'Beta-carotene, Potassium', 2),
+                F('100 g Greek yogurt', 'Calcium, B12', 8),
+              ],
+            },
+            Sat: {
+              details: [
+                F('50 g high-protein paneer', 'Calcium, B12', 12.5),
+                F('150 g mixed vegetable salad', 'Vitamins A and C', 3),
+                F('200 ml beetroot-carrot soup', 'Folate, Beta-carotene', 1.5),
+                F('1 chapati', 'Fibre, B vitamins', 4),
+              ],
+            },
+            Sun: {
+              details: [
+                F('50 g grilled chicken breast', 'Zinc, Selenium, B6', 16),
+                F('150 g roasted vegetables', 'Vitamins A and C', 3),
+                F('100 g sweet potato', 'Beta-carotene, Potassium', 2),
+                F('100 g Greek yogurt', 'Calcium, B12', 8),
+                F('10 g mixed seeds', 'Omega-3 ALA, Zinc, Magnesium', 3),
+              ],
+            },
           },
         },
       ],
@@ -716,6 +857,31 @@ export default {
         'Cook for 2–3 more minutes until the soup is nice and thick',
         'Serve hot. Protein-packed broccoli chicken soup is ready! 🎉',
       ].join('\n'),
+    },
+
+    {
+      id: 'food-protein-smoothie',
+      sectionId: FOOD,
+      group: 'breakfast',
+      type: 'note',
+      title: '🥤 Protein smoothie',
+      nutrition: { protein: 39.3 },
+      factsTitle: 'Ingredients (about 39.3 g protein)',
+      facts: [
+        { label: '1 scoop whey protein', value: 'Essential amino acids · 24 g protein' },
+        { label: '200 ml regular milk', value: 'Calcium, B12 · 6.4 g protein' },
+        { label: '20 g oats', value: 'Fibre, Manganese · 2.6 g protein' },
+        { label: '1 small banana', value: 'Potassium, B6 · 1.1 g protein' },
+        { label: '5 almonds', value: 'Vitamin E, Magnesium · 1.3 g protein' },
+        { label: '2 whole walnuts', value: 'Omega-3 ALA, Copper · 1.2 g protein' },
+        { label: '1 teaspoon chia seeds', value: 'Omega-3 ALA, Fibre · 0.7 g protein' },
+        { label: '1 teaspoon ground flaxseeds', value: 'Omega-3 ALA, Lignans · 0.6 g protein' },
+        { label: '1 teaspoon pumpkin seeds', value: 'Zinc, Iron · 0.9 g protein' },
+        { label: '1 date', value: 'Copper, Potassium · 0.2 g protein' },
+        { label: '1 anjeer', value: 'Calcium, Fibre · 0.3 g protein' },
+      ],
+      tags: [],
+      body: '',
     },
 
     {
