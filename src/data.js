@@ -214,7 +214,6 @@ export default {
       body: '',
       items: [
         { id: 'todo-airtel', text: 'Convert Airtel SIM from postpaid to prepaid', done: false },
-        { id: 'todo-screenguard', text: 'Apply iPhone screen guard', done: false },
         { id: 'todo-laptop', text: 'Return the extra office laptop (Amazon)', done: false },
         { id: 'todo-dermatologist', text: 'Visit a dermatologist for hair and skin', done: false },
         { id: 'todo-dad-phone', text: 'Buy a handy phone for Papa that is comfortable to hold', done: false },
@@ -311,15 +310,10 @@ export default {
       body: '',
       items: [
         { id: 'buy-helmet', text: 'Helmet', done: false },
-        { id: 'buy-chaptix', text: 'Chaptix lip balm', done: false },
         { id: 'buy-lipstick', text: 'Lipstick', done: false },
-        { id: 'buy-eyeshadow', text: 'Eyeshadow palette', done: false },
         { id: 'buy-riding-gear', text: 'Riding gear', done: false },
         { id: 'buy-nike', text: 'Nike shoes', done: false },
-        { id: 'buy-running-bra', text: 'Running sports bra', done: false },
-        { id: 'buy-tongue-cleaner', text: 'Tongue cleaner', done: false },
         { id: 'buy-soap', text: 'Soap', done: false },
-        { id: 'buy-soap-stand', text: 'Soap stand', done: false },
       ],
     },
 
