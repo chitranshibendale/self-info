@@ -334,7 +334,7 @@ export default {
       id: 'p-dates',
       sectionId: TRACKING,
       type: 'dates',
-      title: 'P Date',
+      title: 'Date',
       tags: [],
       body: '',
       dates: [
@@ -344,12 +344,7 @@ export default {
         { from: '2026-05-22' },
         { from: '2026-07-05' },
         { from: '2026-09-01' },
-        {
-          from: '2026-10-26',
-          to: '2026-11-20',
-          pinned: true, // shown first because the doctor visit is still pending
-          reminder: { date: '2026-12-15', text: 'Doctor visit', pending: true, tag: 'VVIMP' },
-        },
+        { from: '2026-10-26', to: '2026-11-20' },
         { from: '2026-12-04' },
       ],
     },
