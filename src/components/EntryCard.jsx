@@ -1,4 +1,5 @@
 import Timetable from './Timetable'
+import MealPlan from './MealPlan'
 import BodyProfile from './BodyProfile'
 import { CareTracker, DateLog } from './Trackers'
 import { DAYS, todayKey, PLAN_STATUS, formatINR, moneyRemaining, moneyTotal } from '../utils'
@@ -22,6 +23,7 @@ export default function EntryCard({ entry }) {
       {entry.type === 'money' && <MoneySummary entry={entry} />}
       {entry.type === 'plan' && <PlanSummary entry={entry} />}
       {entry.type === 'timetable' && <Timetable slots={entry.slots || []} rowHeader={entry.rowHeader} emptyText={entry.emptyText} targets={entry.targets} dates={entry.dates} theme={entry.theme} />}
+      {entry.type === 'mealplan' && <MealPlan days={entry.days} targets={entry.targets} notes={entry.notes} />}
       {entry.type === 'timetable' && entry.selfCare?.length > 0 && <SelfCare items={entry.selfCare} />}
       {entry.type === 'checklist' && <Checklist items={entry.items || []} />}
       {entry.type === 'care' && <CareTracker items={entry.items || []} />}

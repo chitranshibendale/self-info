@@ -15,6 +15,7 @@ export const ENTRY_TYPES = {
   plan: { label: 'Plan / Goal', icon: '🎯' },
   checklist: { label: 'To-do list', icon: '✅' },
   timetable: { label: 'Timetable', icon: '🗓️' },
+  mealplan: { label: 'Meal plan', icon: '🍽️' },
   care: { label: 'Self-care tracker', icon: '💅' },
   dates: { label: 'Date log', icon: '📅' },
 }

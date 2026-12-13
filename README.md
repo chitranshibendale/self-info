@@ -21,6 +21,7 @@ Each entry has `id`, `sectionId`, `type`, `title`, and optionally `pinned`, `tag
 | `plan`      | `when`, `status` (`planned` / `active` / `done`), `amount`                    |
 | `checklist` | `items: [{ id, text, done }]` — order = priority                              |
 | `timetable` | `slots: [{ id, start: 'HH:MM', end: 'HH:MM', days: { Mon: '…', … } }]`; use `label` instead of `start`/`end` for a row without times; `selfCare: [{ day, text }]` shows below the grid |
+| `mealplan` | One day at a time with Previous/Next. `days: [{ key, iso, date, short, focus, meals: [{ label, time, items: [{ item, nutrients, protein, kcal, fibre, ref?, parts? }] }] }]`; `targets: { kcal, protein, fibre }` as `[min, max]`; `notes` list |
 | `care`      | `items: [{ name, every: { months \| weeks \| days }, history: ['YYYY-MM-DD', …] }]` |
 | `dates`     | `dates: [{ from: 'YYYY-MM-DD', to?: 'YYYY-MM-DD', reminder?: { date, text } }]` |
 
