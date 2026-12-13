@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import CardLayout from './components/CardLayout'
 import Motivation from './components/Motivation'
 import data from './data'
@@ -11,6 +12,20 @@ export default function App() {
   const [current, go] = useSectionRoute(sections)
   const view = current?.id
   const visible = entries.filter((e) => e.sectionId === view)
+
+  // A link like /recipes#entry-food-boiled-eggs scrolls to that card and flashes it.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1))
+    if (!id.startsWith('entry-')) return
+    const t = setTimeout(() => {
+      const el = document.getElementById(id)
+      if (!el) return
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      el.classList.add('ring-4', 'ring-amber-400')
+      setTimeout(() => el.classList.remove('ring-4', 'ring-amber-400'), 1800)
+    }, 100)
+    return () => clearTimeout(t)
+  }, [view])
 
   const navBtn = (active) =>
     `flex items-center gap-2 rounded-lg px-3 py-2 lg:w-full text-left text-sm whitespace-nowrap ${

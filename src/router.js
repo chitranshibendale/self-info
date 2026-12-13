@@ -9,6 +9,13 @@ export const slugOf = (section) => section.name.toLowerCase().replace(/[^a-z0-9]
 
 const slugFromLocation = () => decodeURIComponent(window.location.pathname.slice(BASE.length).replace(/\/+$/, ''))
 
+// Go to a card on another page, e.g. openEntry('recipes', 'food-boiled-eggs').
+// The page switches through the popstate listener below, then App scrolls to the card.
+export function openEntry(slug, id) {
+  window.history.pushState(null, '', `${BASE}${slug}#entry-${id}`)
+  window.dispatchEvent(new PopStateEvent('popstate'))
+}
+
 export function useSectionRoute(sections) {
   const find = useCallback((slug) => sections.find((s) => slugOf(s) === slug), [sections])
 

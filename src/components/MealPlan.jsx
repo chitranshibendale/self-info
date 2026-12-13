@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { openEntry } from '../router'
 
 // Weekly meal plan shown one day at a time, with Previous / Next and day tabs.
 // Palette: sage #A9AF91, light sage #D5DAC9, warm beige #D5C2AB, ivory cream #F3E7D7.
@@ -19,13 +20,8 @@ const range = (r, unit) => (r ? `${fmt(r[0])}–${fmt(r[1])} ${unit}` : '')
 
 const localIso = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 
-function openCard(id) {
-  const el = document.getElementById(`entry-${id}`)
-  if (!el) return
-  el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  el.classList.add('ring-4', 'ring-amber-400')
-  setTimeout(() => el.classList.remove('ring-4', 'ring-amber-400'), 1800)
-}
+// Recipe cards live on the Recipes page.
+const RECIPES_SLUG = 'recipes'
 
 export default function MealPlan({ days = [], targets, notes = [] }) {
   const todayIso = localIso()
@@ -190,10 +186,11 @@ function Item({ it }) {
       <div className="min-w-0">
         {it.ref ? (
           <a
-            href={`#entry-${it.ref}`}
+            href={`${import.meta.env.BASE_URL}${RECIPES_SLUG}#entry-${it.ref}`}
             onClick={(e) => {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return
               e.preventDefault()
-              openCard(it.ref)
+              openEntry(RECIPES_SLUG, it.ref)
             }}
             className="font-semibold underline decoration-dotted underline-offset-2"
             title="Open the recipe"

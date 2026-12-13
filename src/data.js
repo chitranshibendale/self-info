@@ -10,6 +10,7 @@ const TRACKING = 'sec-tracking'
 const MONEY = 'sec-money'
 const TODO = 'sec-todo'
 const FOOD = 'sec-food'
+const RECIPES = 'sec-recipes'
 const CALORIES = 'sec-calories'
 
 
@@ -18,12 +19,13 @@ const weekdays = (text) => ({ Mon: text, Tue: text, Wed: text, Thu: text, Fri: t
 export default {
   sections: [
     { id: ROUTINE, name: 'Routine', emoji: '🗓️', color: 'violet' },
+    { id: FOOD, name: 'Food', emoji: '🥗', color: 'emerald' },
     {
-      id: FOOD,
-      name: 'Food',
-      emoji: '🥗',
+      id: RECIPES,
+      name: 'Recipes',
+      emoji: '📖',
       color: 'emerald',
-      // Sub-sections on the Food page. Entries pick one with group: 'breakfast' etc.
+      // Sub-sections on the Recipes page. Entries pick one with group: 'breakfast' etc.
       groups: [
         { id: 'breakfast', name: 'Breakfast', emoji: '🍳' },
         { id: 'lunch', name: 'Lunch', emoji: '🍱' },
@@ -375,7 +377,7 @@ export default {
 
     {
       id: 'food-chapati',
-      sectionId: FOOD,
+      sectionId: RECIPES,
       group: 'lunch',
       type: 'note',
       title: '🫓 2 chapati',
@@ -386,7 +388,7 @@ export default {
 
     {
       id: 'food-tomato-beetroot-paneer-soup',
-      sectionId: FOOD,
+      sectionId: RECIPES,
       group: 'dinner',
       type: 'note',
       title: '🍅 High-protein tomato, beetroot & paneer soup',
@@ -446,7 +448,7 @@ export default {
 
     {
       id: 'food-paneer-veg-salad',
-      sectionId: FOOD,
+      sectionId: RECIPES,
       group: 'dinner',
       type: 'note',
       title: '🥗 High-protein creamy paneer & vegetable salad',
@@ -495,7 +497,7 @@ export default {
 
     {
       id: 'food-milk',
-      sectionId: FOOD,
+      sectionId: RECIPES,
       group: 'evening-snack',
       type: 'note',
       title: '🥛 Akshayakalpa high-protein milk',
@@ -1069,7 +1071,7 @@ export default {
 
     {
       id: 'food-oats-recipe',
-      sectionId: FOOD,
+      sectionId: RECIPES,
       group: 'breakfast',
       type: 'note',
       title: '🥣 Oats breakfast recipe',
@@ -1089,7 +1091,7 @@ export default {
 
     {
       id: 'food-upma-recipe',
-      sectionId: FOOD,
+      sectionId: RECIPES,
       group: 'breakfast',
       type: 'note',
       title: '🍲 Vegetable upma recipe',
@@ -1109,7 +1111,7 @@ export default {
 
     {
       id: 'food-poha',
-      sectionId: FOOD,
+      sectionId: RECIPES,
       group: 'breakfast',
       type: 'note',
       title: '🥕 Vegetable poha',
@@ -1135,7 +1137,7 @@ export default {
 
     {
       id: 'food-broccoli-chicken-soup',
-      sectionId: FOOD,
+      sectionId: RECIPES,
       group: 'breakfast',
       type: 'note',
       title: '🥦 Broccoli chicken soup',
@@ -1161,7 +1163,7 @@ export default {
 
     {
       id: 'food-protein-smoothie',
-      sectionId: FOOD,
+      sectionId: RECIPES,
       group: 'breakfast',
       type: 'note',
       title: '🥤 High-protein breakfast smoothie',
@@ -1186,7 +1188,7 @@ export default {
 
     {
       id: 'food-oats-smoothie',
-      sectionId: FOOD,
+      sectionId: RECIPES,
       group: 'breakfast',
       type: 'note',
       title: '🥤 High-protein oats, banana & dry fruit smoothie',
@@ -1217,7 +1219,7 @@ export default {
 
     {
       id: 'food-guava',
-      sectionId: FOOD,
+      sectionId: RECIPES,
       group: 'breakfast',
       type: 'note',
       title: '🍐 Guava',
@@ -1228,7 +1230,7 @@ export default {
 
     {
       id: 'food-omelette',
-      sectionId: FOOD,
+      sectionId: RECIPES,
       group: 'breakfast',
       type: 'note',
       title: '🍳 2-egg vegetable omelette',
@@ -1243,7 +1245,7 @@ export default {
 
     {
       id: 'food-boiled-eggs',
-      sectionId: FOOD,
+      sectionId: RECIPES,
       group: 'breakfast',
       type: 'note',
       title: '🥚 Boiled eggs',
