@@ -45,7 +45,8 @@ function Details({ details, className = '' }) {
       {details.map((d) => {
         const extra = [
           d.qty != null && `Qty ${d.qty}`,
-          d.protein != null && `Protein ${d.protein} g`,
+          ...(d.nutrients || []),
+          d.protein != null && (d.nutrients ? `${d.protein} g protein` : `Protein ${d.protein} g`),
           d.kcal != null && `${d.kcal} kcal`,
         ].filter(Boolean)
         return (
@@ -102,8 +103,9 @@ function dayTotals(slots, day) {
 }
 
 
-// Protein target can be a number (80) or a range ([80, 100]).
+// A target can be a number (80) or a range ([80, 100]).
 const proteinTarget = (t) => (Array.isArray(t) ? `${t[0]}–${t[1]}` : t)
+const kcalTarget = (t) => (Array.isArray(t) ? `${fmtNum(t[0])}–${fmtNum(t[1])}` : fmtNum(t))
 const proteinTone = (value, t) => {
   if (value == null || t == null) return ''
   const [min, max] = Array.isArray(t) ? t : [t, Infinity]
@@ -113,10 +115,13 @@ const proteinTone = (value, t) => {
 function Achieved({ totals, targets }) {
   return (
     <div className="space-y-0.5 text-[11px] leading-snug">
-      <div>
-        <span className="font-semibold">{totals.kcal != null ? fmtNum(totals.kcal) : '—'}</span>
-        {targets?.kcal && <span className="opacity-70"> / {fmtNum(targets.kcal)} kcal</span>}
-      </div>
+      {/* Calories show only once the day's items have kcal numbers. */}
+      {totals.kcal != null && (
+        <div>
+          <span className="font-semibold">{fmtNum(totals.kcal)}</span>
+          {targets?.kcal && <span className="opacity-70"> / {kcalTarget(targets.kcal)} kcal</span>}
+        </div>
+      )}
       <div>
         <span className={`font-semibold ${proteinTone(totals.protein, targets?.protein)}`}>
           {totals.protein != null ? `${totals.protein} g` : '—'}
@@ -164,7 +169,8 @@ export function currentActivity(slots, date = new Date()) {
   return slot ? { slot, text: cellText(slot.days?.[day]) } : null
 }
 
-export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free', targets }) {
+// dates (optional) puts a date under each day name, e.g. { Mon: '14 Dec', … }.
+export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free', targets, dates }) {
   const now = useNow()
   const today = todayKey()
   const mins = now.getHours() * 60 + now.getMinutes()
@@ -203,7 +209,7 @@ export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free
           </span>
         </div>
       )}
-      <DayView slots={slots} today={today} nowSlotId={nowSlotId} emptyText={emptyText} targets={targets} />
+      <DayView slots={slots} today={today} nowSlotId={nowSlotId} emptyText={emptyText} targets={targets} dates={dates} />
       <div className="hidden overflow-x-auto rounded-xl border border-stone-200 sm:block">
         <table className="w-full min-w-[760px] border-collapse text-sm">
           <thead>
@@ -218,6 +224,7 @@ export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free
                 >
                   {d}
                   {d === today && <span className="ml-1 font-normal normal-case opacity-70">· today</span>}
+                  {dates?.[d] && <div className="font-normal normal-case opacity-70">{dates[d]}</div>}
                 </th>
               ))}
             </tr>
@@ -277,7 +284,7 @@ export default function Timetable({ slots, rowHeader = 'Time', emptyText = 'Free
 }
 
 // Phone layout: pick a day, see that day's schedule as a list.
-function DayView({ slots, today, nowSlotId, emptyText, targets }) {
+function DayView({ slots, today, nowSlotId, emptyText, targets, dates }) {
   const [day, setDay] = useState(today)
   // Join back-to-back slots with the same activity (e.g. Sat 7–10 PM reels).
   const items = []
@@ -308,6 +315,7 @@ function DayView({ slots, today, nowSlotId, emptyText, targets }) {
             }`}
           >
             {d}
+            {dates?.[d] && <div className="text-[10px] font-normal opacity-70">{dates[d].split(' ')[0]}</div>}
           </button>
         ))}
       </div>
